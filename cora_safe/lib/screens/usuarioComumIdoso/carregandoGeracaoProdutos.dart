@@ -17,11 +17,11 @@ class _carregandoGeracaoProdutos extends State<carregandoGeracaoProdutos>
   void initState() {
     super.initState();
     controller =
-    AnimationController(vsync: this, duration: const Duration(seconds: 5))
-      ..addListener(() {
-        setState(() {});
-      })
-      ..repeat(reverse: true);
+        AnimationController(vsync: this, duration: const Duration(seconds: 5))
+          ..addListener(() {
+            setState(() {});
+          })
+          ..repeat(reverse: true);
   }
 
   @override
@@ -38,11 +38,16 @@ class _carregandoGeracaoProdutos extends State<carregandoGeracaoProdutos>
           spacing: 16.0,
           mainAxisAlignment: .center,
           children: <Widget>[
-
-            Text('Sua dispensa está sendo criada', style: TextStyle(fontSize: 18)),
+            Text(
+              'Sua dispensa está sendo criada',
+              style: TextStyle(fontSize: 18),
+            ),
             Padding(
               padding: const .symmetric(horizontal: 18),
-              child: CircularProgressIndicator(year2023: carregando,color: Colors.redAccent[400],),
+              child: CircularProgressIndicator(
+                year2023: carregando,
+                color: Colors.redAccent[400],
+              ),
             ),
           ],
         ),

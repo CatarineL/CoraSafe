@@ -49,7 +49,6 @@ class RelatorioSemanalSugestaoPratoProvider extends ChangeNotifier {
   int? get Sabado => sabado;
   int? get Domingo => domingo;
 
-  //função de criação de usuário
   Future<void> criar_relatorioSemanal(
     int? idUser,
     int? idFamiliar,
@@ -127,7 +126,6 @@ class RelatorioSemanalSugestaoPratoProvider extends ChangeNotifier {
     }
   }
 
-  //verificacao de semana - relatorio, retorna o id da semana
   Future<Map<String, dynamic>> verificandoRelatorioSemanalISFL(
     String idISFL,
     String dataIni,
@@ -241,7 +239,8 @@ class RelatorioSemanalSugestaoPratoProvider extends ChangeNotifier {
       print(response.body);
     }
   }
-  //lendo campos de consumo
+
+
   Future<void> lendoSugestaoPratoDiario(
     int idSem
   ) async {

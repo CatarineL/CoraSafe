@@ -26,7 +26,7 @@ class VinculoUsuarioFamiliarUsuarioIdosoProvider extends ChangeNotifier {
     int idUsuarioIdoso,
   ) async {
     final url = Uri.parse(
-      'http://192.168.0.4:8000/vinculo_usuarioFamiliar_usuarioIdoso',
+      'http://192.168.0.3:8000/vinculo_usuarioFamiliar_usuarioIdoso',
     );
 
     final response = await http.post(
@@ -52,10 +52,9 @@ class VinculoUsuarioFamiliarUsuarioIdosoProvider extends ChangeNotifier {
 
   Future<void> lendoVinculo(int idUsuarioFam) async {
     final url = Uri.parse(
-      'http://192.168.0.4:8000/visualizandoNotificacaoVinculoUserComum',
+      'http://192.168.0.3:8000/visualizandoNotificacaoVinculoUserComum',
     );
     Map<String, dynamic> saidaDados = {};
-    print("ID FAMILIAR ANTES DO POST: $idUsuarioFam");
     final response = await http.post(
       url,
       headers: {"Content-Type": "application/json"},
@@ -63,10 +62,6 @@ class VinculoUsuarioFamiliarUsuarioIdosoProvider extends ChangeNotifier {
     );
 
     if (response.statusCode == 200 || response.statusCode == 201) {
-
-      print("STATUS LENDO VINCULO: ${response.statusCode}");
-      print("BODY LENDO VINCULO: ${response.body}");
-
       saidaDados = jsonDecode(response.body);
 
       idVinculoFamiliar = saidaDados['idVinculoFamiliar'];
@@ -74,7 +69,6 @@ class VinculoUsuarioFamiliarUsuarioIdosoProvider extends ChangeNotifier {
       idUsuarioIdoso = saidaDados['idUsuarioIdoso'];
       status = saidaDados['status'];
     } else {
-      //usuario não encontrado
       print('vinculo não encontrado');
     }
   }

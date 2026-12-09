@@ -1,4 +1,3 @@
-//import 'dart:js_interop';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 class NotificationService {
@@ -21,25 +20,18 @@ class NotificationService {
 
   final FlutterLocalNotificationsPlugin _notificationsPlugin =
   FlutterLocalNotificationsPlugin();
-  // Initialize notifications
   Future<void> initialize() async {
-    // Android initialization settings
     const AndroidInitializationSettings androidSettings =
-    AndroidInitializationSettings('icone');//@mipmap/ic_launcher//C:\Users\catar\AndroidStudioProjects\cora_safe\android\app\src\main\res\mipmap-hdpi\ic_launcher.png
-
-    // Combined initialization settings
+    AndroidInitializationSettings('icone');
     const InitializationSettings initializationSettings =
     InitializationSettings(android: androidSettings);
-    // Initialize the plugin
     await _notificationsPlugin.initialize(initializationSettings);
   }
-  // Show a simple notification
+
   Future<void> showNotificationUsuarioComum({
     int idNotificacao = 0,
     String idUsuario_fk = '',
     String Mensagem = '',
-    //String Status = '',
-    //String dataCriacao = '',
 
   }) async {
     // Android notification details

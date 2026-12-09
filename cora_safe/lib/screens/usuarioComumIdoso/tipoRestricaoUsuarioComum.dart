@@ -1,16 +1,27 @@
-import 'package:cora_safe/classes/TipoRestricaoProvider.dart';
+import 'package:cora_safe/classes/RestricaoUsuarioProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../classes/UsuarioProvider.dart';
 import 'criarSenhaUsuarioComum.dart';
 
-//void main() => runApp(const tipoRestricao());
+enum ExerciseFilter {
+  pressaoAlta("Pressão Alta"),
+  diabetes("Diabetes"),
+  osteoporose("Osteoporose"),
+  doencaOcular("Doença Ocular"),
+  doencaCardiaca("Doença Cardiaca");
+
+  final String nome;
+
+  const ExerciseFilter(this.nome);
+}
 
 class tipoRestricaoUsuarioComum extends StatelessWidget {
   const tipoRestricaoUsuarioComum({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const CheckboxListTileExample();
+    return const Scaffold(body: CheckboxListTileExample());
   }
 }
 
@@ -23,113 +34,79 @@ class CheckboxListTileExample extends StatefulWidget {
 }
 
 class _CheckboxListTileExampleState extends State<CheckboxListTileExample> {
-
-  //variaveis para controlar o botão de confirmaçõa de restrição
-  bool pressaoAlta = false;
-  bool diabetes = false;
-  bool osteoporose = false;
-  bool doencaOcular = false;
-  bool problemasRespiratorios = false;
-
-
-  //variaveis pra controlar
-  var confirmaPressaoAlta = "Pressão Alta", confirmaDiabetes = "Diabetes", confirmaOsteoporose = "Osteoporose", confirmadoencaOcular = "Doença Ocular", confirmaProblemasRespiratorios = "Problemas Respiratórios";
-
-  //nessa tela o que deve acontecer:
-  //1) chamar um cursor da tabela de tipo restrição
-  //2) para cada uma das restrições apresentadas
-  //3) nome da restrição e enviar para a tabela de restrição junto com o id do usuario
+  Set<ExerciseFilter> filters = <ExerciseFilter>{};
 
   @override
   Widget build(BuildContext context) {
-  //cursor para a classe de Tipo Restrição
-  final controller = context.read<Tiporestricaoprovider>();
+    final TextTheme textTheme = Theme.of(context).textTheme;
+    final controller = context.read<TipoRestricaoUsuarioProvider>();
+    final controller_userComum = context.read<Usuarioprovider>();
 
     return Scaffold(
-      //appBar: AppBar(title: const Text('')),
+      appBar: AppBar(
+        title: Text(
+          "Minhas Restrições e +",
+          style: TextStyle(color: Colors.white, fontSize: 18),
+        ),
+        backgroundColor: Colors.redAccent[400],
+        iconTheme: IconThemeData(color: Colors.white),
+      ),
       body: Container(
-        padding: EdgeInsets.all(12),
+        padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-            CheckboxListTile(
-              value: pressaoAlta,
-              onChanged: (bool? value) {
-                setState(() {
-                  pressaoAlta = value!;
-                  controller.nomeRestricao = confirmaPressaoAlta;
-                });
-              },
-              title: const Text('Pressão Alta'),
-              subtitle: const Text('Pressões máxima e mínima iguais a 140/90 mmHg (ou 14 por 9).'),
+            SizedBox(height: 50),
+            Text(
+              'Incluir nova restrição:',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 20),
             ),
-            const Divider(height: 0),
-            CheckboxListTile(
-              value: diabetes,
-              onChanged: (bool? value) {
-                setState(() {
-                  diabetes = value!;
-                  //necessario ter uma variavel que vai receber o nome da restrição
-                  controller.nomeRestricao = confirmaDiabetes;
-                });
-              },
-              title: const Text('Diabetes'),
-              subtitle: const Text('Diabetes tipo 1, 2, 3 e 4'),
+            const SizedBox(height: 5.0),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: ExerciseFilter.values.map((ExerciseFilter exercise) {
+                return Center(
+                  child: FilterChip(
+                    label: Text(exercise.nome),
+                    selected: filters.contains(exercise),
+                    onSelected: (bool selected) {
+                      setState(() {
+                        if (selected) {
+                          filters.add(exercise);
+                          if (exercise.nome == "Pressão Alta") {
+                            controller.idRestricao = 1;
+                          }
+                          if (exercise.nome == "Diabetes") {
+                            controller.idRestricao = 2;
+                          }
+                          if (exercise.nome == "Osteoporose") {
+                            controller.idRestricao = 3;
+                          }
+                        }
+                        if (exercise.nome == "Doença Ocular") {
+                          controller.idRestricao = 4;
+                        }
+                        if (exercise.nome == "Doença Cardiaca") {
+                          controller.idRestricao = 5;
+                        }
+                        controller.idUsuario_fk = int.parse(
+                          controller_userComum.idUsuario.text,
+                        );
+                        controller.criarRestricaoUsuario();
+                      });
+                    },
+                  ),
+                );
+              }).toList(),
             ),
-
-            const Divider(height: 0),
-            CheckboxListTile(
-              value: osteoporose,
-              onChanged: (bool? value) {
-                setState(() {
-                  osteoporose = value!;
-                  //necessario ter uma variavel que vai receber o nome da restrição
-                  controller.nomeRestricao = confirmaOsteoporose;
-                });
-              },
-              title: const Text('Osteoporose'),
-              subtitle: const Text('Tipo 1 e 2'),
-            ),
-            const Divider(height: 0),
-            CheckboxListTile(
-              value: doencaOcular,
-              onChanged: (bool? value) {
-                setState(() {
-                  doencaOcular = value!;
-                  //necessario ter uma variavel que vai receber o nome da restrição
-                  controller.nomeRestricao = confirmadoencaOcular;
-                });
-              },
-              title: const Text('Doença Ocular'),
-              subtitle: const Text('Catarata, Glaucoma e outras'),
-            ),
-            const Divider(height: 0),
-            CheckboxListTile(
-              value: problemasRespiratorios,
-              onChanged: (bool? value) {
-                setState(() {
-                  problemasRespiratorios = value!;
-                  //necessario ter uma variavel que vai receber o nome da restrição
-                  controller.nomeRestricao = confirmaProblemasRespiratorios;
-                });
-              },
-              title: const Text('Problemas respiratórios'),
-              subtitle: const Text('Bronquite, Pneumonia, DPOC e outras'),
-            ),
-            const Divider(height: 0),
             Spacer(),
+
             SizedBox(
-              width: double.infinity,
+              width: 200,
               height: 55,
+
               child: ElevatedButton(
-                onPressed: () {
-                  controller.criarRestricao();
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => criarSenhaUsuarioComum(),
-                    ),
-                  );
-                },
+                onPressed: () {},
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.redAccent[400],
                   foregroundColor: Colors.white,
@@ -137,10 +114,10 @@ class _CheckboxListTileExampleState extends State<CheckboxListTileExample> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text("Continuar"),
+                child: const Text("Confirmar"),
               ),
             ),
-
+            SizedBox(height: 40),
           ],
         ),
       ),

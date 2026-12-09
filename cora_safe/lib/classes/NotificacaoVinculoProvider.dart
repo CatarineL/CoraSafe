@@ -27,7 +27,6 @@ class NotificacaoVinculoProvider extends ChangeNotifier {
   String get status => Status;
   DateTime? get datacriacao => dataCriacao;
 
-  //metodos
   Future<void> criarNotificacaoVinculo(int idUsuario, int idUsuarioFam) async {
     final url = Uri.parse('http://192.168.0.3:8000/notificacao_vinculo');
 
@@ -52,22 +51,22 @@ class NotificacaoVinculoProvider extends ChangeNotifier {
   }
 
   Future<void> visualizandoNotificacaoVinculo(int idUsuario) async {
-    final url = Uri.parse('http://192.168.0.3:8000/visualizandoNotificacaoVinculoUserComum');
+    final url = Uri.parse(
+      'http://192.168.0.3:8000/visualizandoNotificacaoVinculoUserComum',
+    );
 
     final response = await http.post(
       url,
       headers: {"Content-Type": "application/json"},
 
-      body: jsonEncode({
-        "idUsuario": idUsuario,
-      }),
+      body: jsonEncode({"idUsuario": idUsuario}),
     );
 
     if (response.statusCode == 200 || response.statusCode == 201) {
       final saidaDados = jsonDecode(response.body);
 
       idNotificacaoVinculo = saidaDados['idNotificacaoVinculo'];
-      this.idUsuario =  saidaDados['idUsuario'];
+      this.idUsuario = saidaDados['idUsuario'];
       idUsuarioFamiliar_fk = saidaDados['idUsuarioFamiliar_fk'];
       Mensagem = saidaDados['Mensagem'];
       Status = saidaDados['Status'];
@@ -78,7 +77,10 @@ class NotificacaoVinculoProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> editarStatusNotificacaoVinculo(int idUsuarioIdoso, String statusNovo) async {
+  Future<void> editarStatusNotificacaoVinculo(
+    int idUsuarioIdoso,
+    String statusNovo,
+  ) async {
     final url = Uri.parse(
       'http://192.168.0.3:8000/atualiza_notificacao_vinculo/$idUsuarioIdoso',
     );
@@ -86,10 +88,7 @@ class NotificacaoVinculoProvider extends ChangeNotifier {
     final response = await http.put(
       url,
       headers: {"Content-Type": "application/json"},
-      body: jsonEncode({
-        "idUsuario": idUsuarioIdoso,
-        "Status": statusNovo,
-      }),
+      body: jsonEncode({"idUsuario": idUsuarioIdoso, "Status": statusNovo}),
     );
 
     if (response.statusCode == 200 || response.statusCode == 201) {
@@ -97,7 +96,5 @@ class NotificacaoVinculoProvider extends ChangeNotifier {
     } else {
       print(response.body);
     }
-
   }
-
 }

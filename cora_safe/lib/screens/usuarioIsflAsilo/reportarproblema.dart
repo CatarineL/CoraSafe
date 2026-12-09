@@ -6,7 +6,6 @@ class reportarProblema extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //appBar: AppBar(title: Text("Reportar Problema")),
       appBar: AppBar(
         title: Text(
           "Reportar problema",
@@ -18,7 +17,7 @@ class reportarProblema extends StatelessWidget {
       body: Center(
         child: Column(
           children: [
-            SizedBox(height: 50,),
+            SizedBox(height: 50),
             Padding(
               padding: const EdgeInsets.all(40),
               child: Column(
@@ -32,7 +31,7 @@ class reportarProblema extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 8,),
+                  SizedBox(height: 8),
                   Text(
                     "Valorizamos seu tempo e por isso estamos  dispostos a te ajudar.\n\nEmail suporte: corasafe.suporte@comercial.com",
                     textAlign: TextAlign.justify,
@@ -59,7 +58,6 @@ class reportarProblema extends StatelessWidget {
                       vertical: 16,
                     ),
                     child: TextFormField(
-                      //controller: controller.emailFamiliar,
                       decoration: const InputDecoration(
                         border: UnderlineInputBorder(),
                         labelText: 'Insira aqui a descrição de seu problema',
@@ -67,30 +65,24 @@ class reportarProblema extends StatelessWidget {
                       style: TextStyle(fontSize: 8),
                     ),
                   ),
-                  SizedBox(height: 50,),
+                  SizedBox(height: 50),
                   SizedBox(
-                      width: double.infinity,
-                      height: 45,
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: ElevatedButton(
-                          onPressed: () {
-                            //função de envio do problema
-                          },
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.redAccent[400],
-                            foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-
+                    width: double.infinity,
+                    height: 45,
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.redAccent[400],
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Text("Enviar"),
                         ),
-
-                      )
-
-
+                        child: const Text("Enviar"),
+                      ),
+                    ),
                   ),
                 ],
               ),

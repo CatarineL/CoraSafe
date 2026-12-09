@@ -14,25 +14,33 @@ Future<void> abrirCameraISFL(BuildContext context) async {
 
   if (imagem != null) {
     final controller = Provider.of<Produtoprovider>(context, listen: false);
-    final isflController = Provider.of<InstituicaosflProvider>(context, listen: false);
+    final isflController = Provider.of<InstituicaosflProvider>(
+      context,
+      listen: false,
+    );
     final idISFL_fk = isflController.idISFL.text;
 
     print('Enviando produto para usuário: "$idISFL_fk"');
 
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => carregandoGeracaoProdutos(),
-      ),
+      MaterialPageRoute(builder: (context) => carregandoGeracaoProdutos()),
     );
 
-    final retornoDispensa = await controller.adicionarProdutoISFL(imagem,idISFL_fk);
+    final retornoDispensa = await controller.adicionarProdutoISFL(
+      imagem,
+      idISFL_fk,
+    );
 
-    if(!context.mounted) return;
+    if (!context.mounted) return;
     Navigator.pop(context);
 
-    if(retornoDispensa){
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => visualizacaoDispensaISFL()));
-    }else{
+    if (retornoDispensa) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => visualizacaoDispensaISFL()),
+      );
+    } else {
       print("Erro ao criar dispensa");
     }
   }

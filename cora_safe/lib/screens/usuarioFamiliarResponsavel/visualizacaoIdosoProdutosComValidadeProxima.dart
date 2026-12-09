@@ -20,7 +20,6 @@ class _visualizacaoDispensaUserFamiliarCorrigidoState
   void initState() {
     super.initState();
 
-    //variaveis
     final provider = Provider.of<UsuariofamiliarProvider>(
       context,
       listen: false,
@@ -30,7 +29,6 @@ class _visualizacaoDispensaUserFamiliarCorrigidoState
       listen: false,
     ).idUsuarioComumFK;
 
-    //chamada das funções e incluindo os parametros
     Provider.of<Produtoprovider>(context, listen: false).lendoItens(idUsuario!);
   }
 
@@ -41,7 +39,7 @@ class _visualizacaoDispensaUserFamiliarCorrigidoState
     int diferencaDias = 0;
     final List<Produto> produtosDia1 = [];
     final List<Produto> produtosDias3 = [];
-    //final List<Produto> produtosSemana1 = [];
+
     List<Produto> listaExibicao = [];
 
     for (final produto in controller.produtos) {
@@ -51,16 +49,14 @@ class _visualizacaoDispensaUserFamiliarCorrigidoState
         var data = DateFormat('dd/MM/yyyy').parse(validade!);
         diferencaDias = data.difference(DateTime.now()).inDays;
 
-        //preenchendo as listas
-        if (diferencaDias == 0|| diferencaDias == 1) {
+        if (diferencaDias == 0 || diferencaDias == 1) {
           produtosDia1.add(produto);
-        } else if (diferencaDias>1 && diferencaDias<=3) {
+        } else if (diferencaDias > 1 && diferencaDias <= 3) {
           produtosDias3.add(produto);
         }
       }
     }
     if (filtroBotoes == 0) {
-      //todos os produtos
       listaExibicao = produtosDia1 + produtosDias3;
     } else if (filtroBotoes == 1) {
       listaExibicao = produtosDia1;
@@ -114,7 +110,10 @@ class _visualizacaoDispensaUserFamiliarCorrigidoState
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: Text("Hoje/1 Dia", style: TextStyle(color: Colors.black)),
+                  child: Text(
+                    "Hoje/1 Dia",
+                    style: TextStyle(color: Colors.black),
+                  ),
                 ),
 
                 SizedBox(width: 10),
@@ -135,13 +134,11 @@ class _visualizacaoDispensaUserFamiliarCorrigidoState
                 ),
 
                 SizedBox(width: 10),
-
               ],
             ),
 
             Divider(),
             Expanded(
-              //height: double.infinity,//400,
               child: Scrollbar(
                 child: ListView.builder(
                   itemCount: listaExibicao.length,
@@ -166,7 +163,6 @@ class _visualizacaoDispensaUserFamiliarCorrigidoState
                 ),
               ),
             ),
-
           ],
         ),
       ),

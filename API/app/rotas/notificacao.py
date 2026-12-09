@@ -11,22 +11,19 @@ from fastapi import APIRouter, Depends, HTTPException
 
 #configuração da rota
 rotaNotificacao = APIRouter()
-#SessionLocal = sessionmaker(bind=engine)
 
-DATABASE_URL = "postgresql://postgres:36413159@localhost:5432/CoraTeste"
+DATABASE_URL = ""
 
 #conexão
 engine = create_engine(DATABASE_URL)
 
-#sessão
 SessionLocal = sessionmaker(bind=engine)
 
-#base de Usuario comum
 Base_Notificacao = declarative_base()
 
 Base_NotificacaoVinculo = declarative_base()
 
-#model (tabela) de Notificacao
+
 class Notificacao(Base_Notificacao):
     __tablename__ = "notificacao"
 
@@ -50,7 +47,6 @@ class NotificacaoVinculo(Base_NotificacaoVinculo):
     Status = Column("status", String)
     dataCriacao = Column("datacriacao", Date)
     
-#schema (tabela) de Usuario Comum (Pessoa 60+)
 class NotificacaoSchema(BaseModel):
     #idNotificacao: int
     idUsuario_fk: Optional[int] = None
@@ -75,9 +71,6 @@ class atualizaStatusNotificacaoVinculoSchema(BaseModel):
     idUsuario: int
     Status: str
     
-
-    
-# cria tabela de Usuario no banco (se não existir)
 Base_Notificacao.metadata.create_all(bind=engine)
 
 
@@ -90,7 +83,6 @@ def get_db():
 
 
 
-#metodo de criação de usuario comum
 @rotaNotificacao.post("/notificacao")
 def criar_notificacao(notificacao: NotificacaoSchema, db: Session = Depends(get_db)):
     nova_notificacao = Notificacao(
@@ -110,7 +102,7 @@ def criar_notificacao(notificacao: NotificacaoSchema, db: Session = Depends(get_
 
     return {"mensagem": "Notificação criada"}
 
-#metodo de criação de usuario comum
+
 @rotaNotificacao.post("/notificacao_vinculo")
 def criar_notificacao_vinculo(notificacao: NotificacaoVinculoSchema, db: Session = Depends(get_db)):
     nova_notificacao_vinculo = NotificacaoVinculo(
@@ -127,34 +119,10 @@ def criar_notificacao_vinculo(notificacao: NotificacaoVinculoSchema, db: Session
     return {"mensagem": "Notificação de vinculo criada"}
 
 
-"""@rotaNotificacao.post("/visualizandoNotificacaoUserComum")
-def visualizandoNotificacaoUserComum(notificacao: NotificacaoSchema, db: Session = Depends(get_db)):
-
-    try: 
-        #consultando a tabela de Usuario no banco
-        consulta = db.query(Notificacao)
-        resultado = consulta.filter(Notificacao.idNotificacao == notificacao.idNotificacao).all()
-        
-        if resultado:
-            return [
-                {
-                    "idUsuario": n.idUsuario_fk,
-                    "Mensagem": n.Mensagem,
-                    "dataCriacao": n.dataCriacao
-                }
-                for n in resultado
-            ]
-        else:
-            return "Notificação não encontrada"
-            
-    except HTTPException:
-        print('Erro ao realizar a busca pela notificação')"""
-
 @rotaNotificacao.post("/verificaNotificacaoProd")
 def verificaNotificacaoProd(idProd_fk: int, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Notificacao)
         resultado = consulta.filter(Notificacao.idProduto_fk == idProd_fk).first()
         
@@ -177,7 +145,6 @@ def verificaNotificacaoProd(idProd_fk: int, db: Session = Depends(get_db)):
 def verificaNotificacaoMed(idMed_fk: int, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Notificacao)
         resultado = consulta.filter(Notificacao.idMedicamento_fk == idMed_fk).first()
         
@@ -220,7 +187,6 @@ def retornoIDNotificacaoProd(idProd_fk: int, db: Session = Depends(get_db)):
 def retornoIDNotificacaoMed(idMed_fk: int, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Notificacao)
         resultado = consulta.filter(Notificacao.idMedicamento_fk == idMed_fk).first()
         
@@ -274,7 +240,6 @@ def lendoNotificacoesISFL(idISFL: int, db: Session = Depends(get_db)):
 
     try: 
         print("ID idoso recebido:", idISFL)
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Notificacao)
         resultado = consulta.filter(Notificacao.idISFL_fk == idISFL).all()
     
@@ -309,7 +274,7 @@ def visualizandoNotificacaoUserComum(notificacao: NotificacaoVinculoSchema, db: 
 
     try: 
         print("ID idoso recebido:", notificacao.idUsuario)
-        #consultando a tabela de Usuario no banco
+
         consulta = db.query(NotificacaoVinculo)
         resultado = consulta.filter(NotificacaoVinculo.idUsuario == notificacao.idUsuario).first()
         print("RESULTADO:", resultado)
@@ -377,30 +342,10 @@ def atualizando_StatusNotVinculoUserComum(idusuario:  int, dados_novos: atualiza
         print(f'Erro ao tentar atualizar o staus de notificacao.')    
          
         
-"""@rotaNotificacao.post("excluir_notificacao_vinculo/{idNotificacaoVinculo}")
-def excluindoNotificacaoVinculo(idNotificacaoVinculo: int, db: Session = Depends(get_db)):
-    try: 
-        #consultando a tabela de Usuario no banco
-        consulta = db.query(NotificacaoVinculo)
-        notificacao = consulta.filter(NotificacaoVinculo.idNotificacaoVinculo == idNotificacaoVinculo).first()
-        
-        if notificacao:
-            db.delete(notificacao)    
-            db.commit()  
-            return {"mensgaem": "notificacao excluída"}     
-        else:
-            raise HTTPException(
-                status_code=404,
-                detail="Notificacao de Vínculo não encontrada"
-            )
-    except Exception as e:
-        print(f'Erro ao tentar excluir o notificacao: {e}')"""
-        
         
 @rotaNotificacao.delete("/excluir_notificacao/{idNotificacao}")
 def excluindoNotificacao(idNotificacao: int, db: Session = Depends(get_db)):
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Notificacao)
         notificacao = consulta.filter(Notificacao.idNotificacao == idNotificacao).first()
         

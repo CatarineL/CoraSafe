@@ -40,7 +40,6 @@ class _relatorioMonitoramentoState extends State<relatorioMonitoramento> {
       listen: false,
     ).idUsuarioComumFK;
 
-    //chamada das funções e incluindo os parametros
     await context.read<Produtoprovider>().lendoItens(idUsuario!);
     await context.read<SugestaoPratoUsuarioProvider>().lendoSugestao(
       int.parse(idUsuario),
@@ -231,8 +230,12 @@ class _relatorioMonitoramentoState extends State<relatorioMonitoramento> {
         consumidosSexta = 0,
         consumidosSabado = 0,
         consumidosDomingo = 0;
-    DateTime inicioSemana = DateFormat('dd/MM/yyyy').parse(controllerRelatorioSemanal.inicioSemana!,);
-    DateTime finalSemana = DateFormat('dd/MM/yyyy').parse(controllerRelatorioSemanal.finalSemana!,);
+    DateTime inicioSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).parse(controllerRelatorioSemanal.inicioSemana!);
+    DateTime finalSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).parse(controllerRelatorioSemanal.finalSemana!);
     String idSem = await encontrandoIdSemana();
 
     for (final produto in controller.produtos) {
@@ -247,31 +250,31 @@ class _relatorioMonitoramentoState extends State<relatorioMonitoramento> {
           dataConsumo.day,
         );
 
-        bool pertenceSemana = !dataConsumoDia.isBefore(inicioSemana) && !dataConsumoDia.isAfter(finalSemana);
+        bool pertenceSemana =
+            !dataConsumoDia.isBefore(inicioSemana) &&
+            !dataConsumoDia.isAfter(finalSemana);
 
-    if(pertenceSemana){
-      int numeroDia = dataConsumo.weekday;
-      if (numeroDia == 1) {
-        consumidosSegunda = consumidosSegunda + 1;
-      } else if (numeroDia == 2) {
-        consumidosTerca = consumidosTerca + 1;
-      } else if (numeroDia == 3) {
-        consumidosQuarta = consumidosQuarta + 1;
-      } else if (numeroDia == 4) {
-        consumidosQuinta = consumidosQuinta + 1;
-      } else if (numeroDia == 5) {
-        consumidosSexta = consumidosSexta + 1;
-      } else if (numeroDia == 6) {
-        consumidosSabado = consumidosSabado + 1;
-      } else {
-        consumidosDomingo = consumidosDomingo + 1;
+        if (pertenceSemana) {
+          int numeroDia = dataConsumo.weekday;
+          if (numeroDia == 1) {
+            consumidosSegunda = consumidosSegunda + 1;
+          } else if (numeroDia == 2) {
+            consumidosTerca = consumidosTerca + 1;
+          } else if (numeroDia == 3) {
+            consumidosQuarta = consumidosQuarta + 1;
+          } else if (numeroDia == 4) {
+            consumidosQuinta = consumidosQuinta + 1;
+          } else if (numeroDia == 5) {
+            consumidosSexta = consumidosSexta + 1;
+          } else if (numeroDia == 6) {
+            consumidosSabado = consumidosSabado + 1;
+          } else {
+            consumidosDomingo = consumidosDomingo + 1;
+          }
+        }
       }
     }
-    }
 
-    }
-
-    //atribuindo os valores
     controllerRelatorioSemanal.segunda = consumidosSegunda;
     controllerRelatorioSemanal.terca = consumidosTerca;
     controllerRelatorioSemanal.quarta = consumidosQuarta;
@@ -311,8 +314,12 @@ class _relatorioMonitoramentoState extends State<relatorioMonitoramento> {
         statusSexta = 0,
         statusSabado = 0,
         statusDomingo = 0;
-    DateTime inicioSemana = DateFormat('dd/MM/yyyy').parse(controllerRelatorioSemanalSugestaoPrato.inicioSemana!,);
-    DateTime finalSemana = DateFormat('dd/MM/yyyy').parse(controllerRelatorioSemanalSugestaoPrato.finalSemana!,);
+    DateTime inicioSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).parse(controllerRelatorioSemanalSugestaoPrato.inicioSemana!);
+    DateTime finalSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).parse(controllerRelatorioSemanalSugestaoPrato.finalSemana!);
 
     String idSem = await encontrandoIdSemanaSugestaoPratoDiario();
     for (final prato in controller_sugestao_aceita.pratos) {
@@ -326,7 +333,8 @@ class _relatorioMonitoramentoState extends State<relatorioMonitoramento> {
           dataSugestaoAceita.day,
         );
 
-        bool pertenceSemana = !dataConsumoDia.isBefore(inicioSemana) &&
+        bool pertenceSemana =
+            !dataConsumoDia.isBefore(inicioSemana) &&
             !dataConsumoDia.isAfter(finalSemana);
 
         if (pertenceSemana) {
@@ -349,7 +357,6 @@ class _relatorioMonitoramentoState extends State<relatorioMonitoramento> {
       }
     }
 
-    //atribuindo os valores
     controllerRelatorioSemanalSugestaoPrato.segunda = statusSegunda;
     controllerRelatorioSemanalSugestaoPrato.terca = statusTerca;
     controllerRelatorioSemanalSugestaoPrato.quarta = statusQuarta;
@@ -360,18 +367,18 @@ class _relatorioMonitoramentoState extends State<relatorioMonitoramento> {
 
     await controllerRelatorioSemanalSugestaoPrato
         .editandoConsumoSemanaUserComum(
-        int.parse(idSem),
-        idUsuario_!,
-        controllerRelatorioSemanalSugestaoPrato.inicioSemana!,
-        controllerRelatorioSemanalSugestaoPrato.finalSemana,
-        controllerRelatorioSemanalSugestaoPrato.segunda,
-        controllerRelatorioSemanalSugestaoPrato.terca,
-        controllerRelatorioSemanalSugestaoPrato.quarta,
-        controllerRelatorioSemanalSugestaoPrato.quinta,
-        controllerRelatorioSemanalSugestaoPrato.sexta,
-        controllerRelatorioSemanalSugestaoPrato.sabado,
-        controllerRelatorioSemanalSugestaoPrato.domingo,
-      );
+          int.parse(idSem),
+          idUsuario_!,
+          controllerRelatorioSemanalSugestaoPrato.inicioSemana!,
+          controllerRelatorioSemanalSugestaoPrato.finalSemana,
+          controllerRelatorioSemanalSugestaoPrato.segunda,
+          controllerRelatorioSemanalSugestaoPrato.terca,
+          controllerRelatorioSemanalSugestaoPrato.quarta,
+          controllerRelatorioSemanalSugestaoPrato.quinta,
+          controllerRelatorioSemanalSugestaoPrato.sexta,
+          controllerRelatorioSemanalSugestaoPrato.sabado,
+          controllerRelatorioSemanalSugestaoPrato.domingo,
+        );
   }
 
   @override
@@ -694,7 +701,6 @@ class _relatorioMonitoramentoState extends State<relatorioMonitoramento> {
 
                   children: [
                     IconButton(
-                      //btn de baixar
                       icon: const Icon(Icons.file_download),
                       iconSize: 20,
                       onPressed: () async {
@@ -708,7 +714,6 @@ class _relatorioMonitoramentoState extends State<relatorioMonitoramento> {
                     ),
 
                     IconButton(
-                      //btn de compartilhar
                       icon: const Icon(Icons.share),
                       iconSize: 20,
                       onPressed: () async {

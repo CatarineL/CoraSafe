@@ -1,11 +1,12 @@
+import 'package:cora_safe/screens/usuarioComumIdoso/tipoRestricaoUsuarioComum.dart';
 import 'package:flutter/material.dart';
 import '../../classes/UsuarioProvider.dart';
 import 'package:cora_safe/screens/usuarioComumIdoso/loginUserComum.dart';
 import 'package:provider/provider.dart';
 
+import '../botoes.dart';
 
 class criarSenhaUsuarioComum extends StatelessWidget {
-
   criarSenhaUsuarioComum({super.key});
 
   @override
@@ -34,7 +35,6 @@ class criarSenhaUsuarioComum extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
               child: TextFormField(
-                //recebendo o valor recebido pelo usuario em controller
                 obscureText: true,
                 controller: confirmarSenha2,
                 decoration: const InputDecoration(
@@ -49,19 +49,16 @@ class criarSenhaUsuarioComum extends StatelessWidget {
               width: double.infinity,
               height: 55,
               child: ElevatedButton(
-                onPressed: () {
-                  if (confirmarSenha1.text == confirmarSenha2.text){//verificando se as senhas são iguais
+                onPressed: () async {
+                  if (confirmarSenha1.text == confirmarSenha2.text) {
                     controllerUser.senha.text = confirmarSenha2.text;
-                    controllerUser.criarUsuario();
-
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => LoginUserComum(),
-                      ),
-                    );
+                    await controllerUser.criarUsuario();
                   }
 
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => LoginUserComum()),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.redAccent[400],

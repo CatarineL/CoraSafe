@@ -1,9 +1,6 @@
 import 'package:cora_safe/classes/UsuarioFamiliarProvider.dart';
-import 'package:cora_safe/screens/usuarioFamiliarResponsavel/edicaoDadosUserFamiliar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../classes/UsuarioFamiliar.dart';
-
 
 class meusDadosFamiliar extends StatelessWidget {
   meusDadosFamiliar({super.key});
@@ -27,58 +24,116 @@ class meusDadosFamiliar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-                'Minhas informações',
-                textAlign: TextAlign.justify,
-                style: TextStyle(color: Colors.black, fontSize: 15)
+              'Minhas informações',
+              textAlign: TextAlign.justify,
+              style: TextStyle(color: Colors.black, fontSize: 15),
             ),
-            SizedBox(height: 50,),
+            SizedBox(height: 50),
             Text(
               'Nome: ${controller_userFamiliar.nome.text}',
               textAlign: TextAlign.justify,
               style: TextStyle(color: Colors.black, fontSize: 15),
             ),
             Divider(),
-            SizedBox(height: 40,),
+            SizedBox(height: 40),
             Text(
-              'E-mail: ${controller_userFamiliar.emailFamiliar.text}',
+              'E-mail Pessoal: ${controller_userFamiliar.emailFamiliar.text}',
               textAlign: TextAlign.justify,
               style: TextStyle(color: Colors.black, fontSize: 15),
             ),
             Divider(),
-            SizedBox(height: 40,),
+            SizedBox(height: 40),
             Text(
               'Telefone: ${controller_userFamiliar.telefone.text}',
               textAlign: TextAlign.justify,
               style: TextStyle(color: Colors.black, fontSize: 15),
             ),
             Divider(),
-            SizedBox(height: 40,),
+            SizedBox(height: 40),
             Text(
               'Data de Nascimento: ${controller_userFamiliar.dataNascimento.text}',
               textAlign: TextAlign.justify,
               style: TextStyle(color: Colors.black, fontSize: 15),
             ),
             Divider(),
-            SizedBox(height: 40,),
-            Text(
-              'E-mail de familiar: ${controller_userFamiliar.emailFamiliar.text}',
-              textAlign: TextAlign.justify,
-              style: TextStyle(color: Colors.black, fontSize: 15),
-            ),
-
 
             Spacer(),
-            //SizedBox(height: 380,),
+
             SizedBox(
               width: double.infinity,
               height: 40,
               child: ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => edicaoDadosUserFamiliar(),
-                    ),
+                onPressed: () async {
+                  await showDialog(
+                    context: context,
+                    builder: (BuildContext dialogContext) {
+                      TextEditingController nomeUsuarioNovo =
+                          TextEditingController(
+                            text: controller_userFamiliar.nome.text,
+                          );
+                      TextEditingController telefone = TextEditingController(
+                        text: controller_userFamiliar.telefone.text,
+                      );
+
+                      return AlertDialog(
+                        title: Text('Editar Informações'),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            TextField(
+                              decoration: InputDecoration(labelText: "Nome"),
+                              controller: nomeUsuarioNovo,
+                            ),
+                            TextField(
+                              decoration: InputDecoration(
+                                labelText: "Telefone",
+                              ),
+                              controller: telefone,
+                            ),
+
+                            TextButton(
+                              onPressed: () async {
+                                Navigator.pop(dialogContext, "Confirmar");
+                                print(
+                                  "DADOSSSS ${controller_userFamiliar.idUsuarioFamiliar.text}, ${nomeUsuarioNovo.text}, ${telefone.text}",
+                                );
+                                await controller_userFamiliar
+                                    .editarInformacaoUserFamiliar(
+                                      int.parse(
+                                        controller_userFamiliar
+                                            .idUsuarioFamiliar
+                                            .text,
+                                      ),
+                                      nomeUsuarioNovo.text,
+                                      telefone.text,
+                                    );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Atualizado!')),
+                                );
+                              },
+                              style: TextButton.styleFrom(
+                                backgroundColor: Colors.redAccent[400],
+                              ),
+                              child: Text(
+                                "Confirmar",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(context, "Cancelar"),
+                              style: TextButton.styleFrom(
+                                backgroundColor: Colors.redAccent[400],
+                              ),
+                              child: Text(
+                                "Cancelar",
+                                style: TextStyle(color: Colors.white),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
                   );
                 },
                 style: ElevatedButton.styleFrom(
@@ -91,7 +146,6 @@ class meusDadosFamiliar extends StatelessWidget {
                 child: const Text("Editar"),
               ),
             ),
-
 
             Divider(),
             Padding(

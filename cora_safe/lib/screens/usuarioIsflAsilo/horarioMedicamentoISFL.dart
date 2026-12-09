@@ -19,13 +19,11 @@ class _horarioMedicamentoState extends State<horarioMedicamento> {
   void initState() {
     super.initState();
 
-    //variaveis
     final idISFL = Provider.of<InstituicaosflProvider>(
       context,
       listen: false,
     ).idISFL.text;
 
-    //chamada das funções e incluindo os parametros
     Provider.of<MedicamentoProvider>(
       context,
       listen: false,
@@ -44,7 +42,6 @@ class _horarioMedicamentoState extends State<horarioMedicamento> {
       final intervaloHoras = medicamento.horarioMedicamentoIntervalo;
 
       if (intervaloHoras != null) {
-        //preenchendo as listas
         if (intervaloHoras <= 12) {
           medicamentos12horas.add(medicamento);
         } else if (intervaloHoras > 12) {
@@ -53,7 +50,6 @@ class _horarioMedicamentoState extends State<horarioMedicamento> {
       }
     }
     if (filtroBotoes == 0) {
-      //todos os produtos
       listaExibicao = medicamentos12horas + medicamentos1dia;
     } else if (filtroBotoes == 1) {
       listaExibicao = medicamentos12horas;
@@ -118,7 +114,6 @@ class _horarioMedicamentoState extends State<horarioMedicamento> {
                     ),
                   ),
                   child: Text(
-
                     "12 Horas",
                     style: TextStyle(color: Colors.black),
                   ),
@@ -145,7 +140,6 @@ class _horarioMedicamentoState extends State<horarioMedicamento> {
 
             Divider(),
             Expanded(
-              //height: 300,
               child: Scrollbar(
                 child: ListView.builder(
                   itemCount: listaExibicao.length,

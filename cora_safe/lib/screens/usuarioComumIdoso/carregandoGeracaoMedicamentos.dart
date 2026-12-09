@@ -8,7 +8,8 @@ class carregandoGeracaoMedicamentos extends StatefulWidget {
       _carregandoGeracaoMedicamentos();
 }
 
-class _carregandoGeracaoMedicamentos extends State<carregandoGeracaoMedicamentos>
+class _carregandoGeracaoMedicamentos
+    extends State<carregandoGeracaoMedicamentos>
     with TickerProviderStateMixin {
   late AnimationController controller;
   bool carregando = true;
@@ -17,11 +18,11 @@ class _carregandoGeracaoMedicamentos extends State<carregandoGeracaoMedicamentos
   void initState() {
     super.initState();
     controller =
-    AnimationController(vsync: this, duration: const Duration(seconds: 5))
-      ..addListener(() {
-        setState(() {});
-      })
-      ..repeat(reverse: true);
+        AnimationController(vsync: this, duration: const Duration(seconds: 5))
+          ..addListener(() {
+            setState(() {});
+          })
+          ..repeat(reverse: true);
   }
 
   @override
@@ -38,11 +39,16 @@ class _carregandoGeracaoMedicamentos extends State<carregandoGeracaoMedicamentos
           spacing: 16.0,
           mainAxisAlignment: .center,
           children: <Widget>[
-
-            Text('Sua lista de medicamentos está sendo criada', style: TextStyle(fontSize: 15)),
+            Text(
+              'Sua lista de medicamentos está sendo criada',
+              style: TextStyle(fontSize: 15),
+            ),
             Padding(
               padding: const .symmetric(horizontal: 18),
-              child: CircularProgressIndicator(year2023: carregando,color: Colors.redAccent[400],),
+              child: CircularProgressIndicator(
+                year2023: carregando,
+                color: Colors.redAccent[400],
+              ),
             ),
           ],
         ),

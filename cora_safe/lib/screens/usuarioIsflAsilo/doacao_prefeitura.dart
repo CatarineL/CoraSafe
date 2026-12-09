@@ -43,7 +43,7 @@ class DoacaoPrefeitura extends StatelessWidget {
         iconTheme: IconThemeData(color: Colors.white),
       ),
 
-      //background local
+      
       backgroundColor: Colors.white,
       body: Container(
         padding: EdgeInsets.all(24),
@@ -59,7 +59,6 @@ class DoacaoPrefeitura extends StatelessWidget {
                     textAlign: TextAlign.justify,
                     style: TextStyle(color: Colors.black, fontSize: 20),
                   ),
-
                 ),
 
                 Container(
@@ -69,7 +68,7 @@ class DoacaoPrefeitura extends StatelessWidget {
                   ),
                   height: 150,
                   child: TextFormField(
-                      controller: mensagemS,
+                    controller: mensagemS,
                     decoration: const InputDecoration(
                       border: UnderlineInputBorder(),
                       labelText: 'Digite aqui sua mensagem',
@@ -82,39 +81,43 @@ class DoacaoPrefeitura extends StatelessWidget {
                   height: 35,
                   child: ElevatedButton(
                     onPressed: () async {
-                      controller_doacaoSolicitacao.idISFL_fk =
-                          int.parse(controller_isfl.idISFL.text);
-                      controller_doacaoSolicitacao.idICFL_fk = int.parse(idICFL);
-                      controller_doacaoSolicitacao.mensagemSolicitacao = mensagemS.text;
-                      controller_doacaoSolicitacao.dataSolicitacao =
-                          DateFormat('dd/MM/yyyy').format(DateTime.now());
+                      controller_doacaoSolicitacao.idISFL_fk = int.parse(
+                        controller_isfl.idISFL.text,
+                      );
+                      controller_doacaoSolicitacao.idICFL_fk = int.parse(
+                        idICFL,
+                      );
+                      controller_doacaoSolicitacao.mensagemSolicitacao =
+                          mensagemS.text;
+                      controller_doacaoSolicitacao.dataSolicitacao = DateFormat(
+                        'dd/MM/yyyy',
+                      ).format(DateTime.now());
                       controller_doacaoSolicitacao.statusSolicitacao =
-                      "Em andamento";
+                          "Em andamento";
                       controller_doacaoSolicitacao.emailISFL_fk =
                           controller_isfl.emailISFL.text;
                       final email = await controller_icfl.lendoDados(idICFL);
                       if (email != null && email.isNotEmpty) {
-                        controller_doacaoSolicitacao.emailICFL_fk =
-                        await email;
+                        controller_doacaoSolicitacao.emailICFL_fk = await email;
                         await controller_doacaoSolicitacaoMetodo
                             .criarSolicitacaoDoacao(
-                            controller_doacaoSolicitacao.idISFL_fk,
-                            controller_doacaoSolicitacao.idICFL_fk,
-                            controller_doacaoSolicitacao.mensagemSolicitacao,
-                            controller_doacaoSolicitacao.dataSolicitacao,
-                            controller_doacaoSolicitacao.statusSolicitacao,
-                            controller_doacaoSolicitacao.emailISFL_fk,
-                            controller_doacaoSolicitacao.emailICFL_fk
-                        );
+                              controller_doacaoSolicitacao.idISFL_fk,
+                              controller_doacaoSolicitacao.idICFL_fk,
+                              controller_doacaoSolicitacao.mensagemSolicitacao,
+                              controller_doacaoSolicitacao.dataSolicitacao,
+                              controller_doacaoSolicitacao.statusSolicitacao,
+                              controller_doacaoSolicitacao.emailISFL_fk,
+                              controller_doacaoSolicitacao.emailICFL_fk,
+                            );
                         await controller_doacaoSolicitacaoMetodo
                             .envioSolicitacaoDoacaoEmail(
-                          controller_isfl.nomeISFL.text,
-                          controller_isfl.nomeResponsavel.text,
-                          controller_isfl.telefoneISFL.text,
-                          controller_doacaoSolicitacao.emailISFL_fk!,
-                          email!,
-                          controller_doacaoSolicitacao.mensagemsolicitacao,
-                        );
+                              controller_isfl.nomeISFL.text,
+                              controller_isfl.nomeResponsavel.text,
+                              controller_isfl.telefoneISFL.text,
+                              controller_doacaoSolicitacao.emailISFL_fk!,
+                              email!,
+                              controller_doacaoSolicitacao.mensagemsolicitacao,
+                            );
                         controller_doacaoSolicitacao.mensagemSolicitacao = '';
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
@@ -122,7 +125,6 @@ class DoacaoPrefeitura extends StatelessWidget {
                           ),
                         );
                       }
-
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.redAccent[400],

@@ -24,19 +24,15 @@ class _visualizarMedicamentosFamiliarState
   void initState() {
     super.initState();
 
-    //variaveis
     final idUsuario = Provider.of<UsuariofamiliarProvider>(
       context,
       listen: false,
     ).idUsuarioComumFK;
 
-    //chamada das funções e incluindo os parametros
     Provider.of<MedicamentoProvider>(
       context,
       listen: false,
     ).lendoItens(idUsuario!);
-
-
   }
 
   @override
@@ -51,7 +47,6 @@ class _visualizarMedicamentosFamiliarState
       final intervaloHoras = medicamento.horarioMedicamentoIntervalo;
 
       if (intervaloHoras != null) {
-        //preenchendo as listas
         if (intervaloHoras <= 12) {
           medicamentos12horas.add(medicamento);
         } else if (intervaloHoras > 12) {
@@ -60,7 +55,6 @@ class _visualizarMedicamentosFamiliarState
       }
     }
     if (filtroBotoes == 0) {
-      //todos os produtos
       listaExibicao = medicamentos12horas + medicamentos1dia;
     } else if (filtroBotoes == 1) {
       listaExibicao = medicamentos12horas;
@@ -151,7 +145,6 @@ class _visualizarMedicamentosFamiliarState
 
             Divider(),
             Expanded(
-              //height: 300,
               child: Scrollbar(
                 child: ListView.builder(
                   itemCount: listaExibicao.length,

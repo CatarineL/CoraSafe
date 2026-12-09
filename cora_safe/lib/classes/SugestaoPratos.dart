@@ -10,8 +10,7 @@ class Sugestaopratos {
     this.nomePrato = '',
     this.Descricao = '',
     this.Restricao = '',
-    this.linkPrato = ''
-
+    this.linkPrato = '',
   });
   //pegando os valores quando precisar
   int get idprato => idPrato;

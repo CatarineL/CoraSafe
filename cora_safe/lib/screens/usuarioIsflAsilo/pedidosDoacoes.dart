@@ -8,8 +8,7 @@ class Pedidosdoacoes extends StatefulWidget {
   const Pedidosdoacoes({super.key});
 
   @override
-  State<Pedidosdoacoes> createState() =>
-      _PedidosdoacoesState();
+  State<Pedidosdoacoes> createState() => _PedidosdoacoesState();
 }
 
 class _PedidosdoacoesState extends State<Pedidosdoacoes> {
@@ -21,9 +20,12 @@ class _PedidosdoacoesState extends State<Pedidosdoacoes> {
       listen: false,
     ).idISFL.text;
 
-    Provider.of<DoacaoProvider>(context, listen: false).lendoSolicitacoes(int.parse(idISFL));
-
+    Provider.of<DoacaoProvider>(
+      context,
+      listen: false,
+    ).lendoSolicitacoes(int.parse(idISFL));
   }
+
   @override
   Widget build(BuildContext context) {
     final controller_doacoes_colicitadas = context.read<DoacaoProvider>();
@@ -67,24 +69,24 @@ class _PedidosdoacoesState extends State<Pedidosdoacoes> {
               margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
 
               child: ListTile(
-                //metodo de recebimento de id pegar o nome da instituição - doacao.idICFL_fk
-
-                title: FutureBuilder(future: nomeICFL,
-                    builder: (context, snapshot){
-                  if(snapshot.connectionState == ConnectionState.waiting){
-                    return Text("Carregando instituição");
-                  }
-                  if(snapshot.hasError){
-                    return Text("Erro ao carregar instituição");
-                  }
-                  return Text(snapshot.data ?? "Instituição não encontrada");
-                  },),
+                title: FutureBuilder(
+                  future: nomeICFL,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return Text("Carregando instituição");
+                    }
+                    if (snapshot.hasError) {
+                      return Text("Erro ao carregar instituição");
+                    }
+                    return Text(snapshot.data ?? "Instituição não encontrada");
+                  },
+                ),
                 subtitle: Text(
                   "Status: ${doacao.statusSolicitacao}",
-                  style: TextStyle(fontSize: 12,),
+                  style: TextStyle(fontSize: 12),
                 ),
-
-              ), color: Colors.white70,
+              ),
+              color: Colors.white70,
             );
           },
         ),
@@ -92,4 +94,3 @@ class _PedidosdoacoesState extends State<Pedidosdoacoes> {
     );
   }
 }
-

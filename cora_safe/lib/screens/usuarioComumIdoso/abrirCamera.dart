@@ -1,9 +1,11 @@
 import 'package:cora_safe/classes/ProdutoProvider.dart';
 import 'package:cora_safe/classes/UsuarioProvider.dart';
+import 'package:cora_safe/screens/usuarioComumIdoso/carregandoGeracaoProdutos.dart';
+import 'package:cora_safe/screens/usuarioComumIdoso/visualizarDispensaUserComum.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'dart:io';
 final ImagePicker picker = ImagePicker();
 
 
@@ -16,9 +18,22 @@ Future<void> abrirCamera(BuildContext context) async {
     final idUsuario_fk = usuarioController.idUsuario.text;
 
     print('Enviando produto para usuário: "$idUsuario_fk"');
-    //metodos
-    //controller.enviandoImagem(imagem);
-    await controller.adicionarProduto(imagem,idUsuario_fk);
-    //print(imagem.path);
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => carregandoGeracaoProdutos(),
+      ),
+    );
+
+    final retornoDispensa = await controller.adicionarProduto(imagem,idUsuario_fk);
+
+    if(!context.mounted) return;
+    Navigator.pop(context);
+
+    if(retornoDispensa){
+      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => visualizacaoDispensaUserComum()));
+    }else{
+      print("Erro ao criar dispensa");
+    }
   }
 }

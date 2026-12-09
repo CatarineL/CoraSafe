@@ -10,7 +10,6 @@ from fastapi import APIRouter, Depends, HTTPException
 #configuração da rota
 rotaRelatorioSemanal = APIRouter()
 
-
 DATABASE_URL = ""
 
 #conexão
@@ -19,11 +18,8 @@ engine = create_engine(DATABASE_URL)
 #sessão
 SessionLocal = sessionmaker(bind=engine)
 
-#base de Usuario comum
 Base_relatorioSemanal = declarative_base()
 
-
-#model (tabela) de Produto
 class RelatorioSemanal(Base_relatorioSemanal):
     __tablename__ = "relatoriosemanal"
 
@@ -42,7 +38,6 @@ class RelatorioSemanal(Base_relatorioSemanal):
     domingo = Column("domingo", Integer)
 
     
-#schema para produto dos usuarios - lendo itens
 class RelatorioSemanalSchema(BaseModel):
     idUsuario_fk: Optional[int] = None
     idUsuarioFamiliar_fk: Optional[int] = None
@@ -180,7 +175,6 @@ def verificaRelatorioSemanal(semana: verificaRelatorioSemanalISFLSchema, db: Ses
 def editando_relatorioSemanal(idsemana:  int, dados_novos: atualizandoRelatorioSemanalUserComum, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(RelatorioSemanal)
         relatorio = consulta.filter(RelatorioSemanal.idSemana == idsemana).first()
         
@@ -202,7 +196,6 @@ def editando_relatorioSemanal(idsemana:  int, dados_novos: atualizandoRelatorioS
 def editando_relatorioSemanal(idsemana:  int, dados_novos: atualizandoRelatorioSemanalISFL, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(RelatorioSemanal)
         relatorio = consulta.filter(RelatorioSemanal.idSemana == idsemana).first()
         
@@ -225,7 +218,7 @@ def editando_relatorioSemanal(idsemana:  int, dados_novos: atualizandoRelatorioS
 def lendo_relatorio(idsemana:  int, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
+        
         consulta = db.query(RelatorioSemanal)
         relatorio = consulta.filter(RelatorioSemanal.idSemana == idsemana).first()
         
@@ -233,7 +226,6 @@ def lendo_relatorio(idsemana:  int, db: Session = Depends(get_db)):
             return relatorio
         else:
             print("Errro ao tentar encontrar semana")
-            
           
     except HTTPException as e:
         print(f'Erro ao tentar encontrar relatorio {e}')

@@ -31,7 +31,7 @@ class Doacao(Base_Doacoes):
     idDoacao = Column("iddoacao", Integer, primary_key=True)
     idISFL_fk = Column("idisfl_fk", Integer)
     idICFL_fk = Column("idicfl_fk", Integer)
-    mensagemSolicitacao = Column("mensagemsolicitacao", String) #Column("cpfusuario",BigInteger, primary_key=True)
+    mensagemSolicitacao = Column("mensagemsolicitacao", String)
     statusSolicitacao = Column("statussolicitacao", String)
     dataSolicitacao = Column("datasolicitacao", String)
     emailISFL_fk = Column("emailisfl_fk", String)
@@ -51,7 +51,6 @@ class DoacaoEnvioSolicitacaoEmailSchema(BaseModel):
     emailISFL_fk: Optional[str] = None
     emailICFL_fk: Optional[str] = None
    
-# cria tabela de Usuario no banco (se não existir)
 Base_Doacoes.metadata.create_all(bind=engine)
 
 def get_db():
@@ -82,7 +81,7 @@ def criar_solicitacaoDoacao(doacao: DoacaoSchema, db: Session = Depends(get_db))
 def envioEmail_solicitacaoDoacao(nomeISFL: str, nomeRes: str, 
                                  telefone: str,
                                  emailInstituicaoSFL: str, emailInstituicaoCFL: str, mensagem: str,
-                                 doacao: DoacaoEnvioSolicitacaoEmailSchema, db: Session = Depends(get_db)):
+                                 db: Session = Depends(get_db)):
     try:
         consulta = db.query(Doacao)
         instituicoes = consulta.filter(Doacao.emailISFL_fk == emailInstituicaoSFL, Doacao.emailICFL_fk == emailInstituicaoCFL).first()

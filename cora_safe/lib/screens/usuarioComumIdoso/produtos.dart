@@ -1,11 +1,9 @@
-import 'package:cora_safe/classes/ProdutoProvider.dart';
 import 'package:cora_safe/screens/usuarioComumIdoso/adicionarItemCameraOuManual.dart';
+import 'package:cora_safe/screens/usuarioComumIdoso/itensFrequentes.dart';
 import 'package:cora_safe/screens/usuarioComumIdoso/visualizarDispensaUserComum.dart';
 import 'package:flutter/material.dart';
 import 'package:cora_safe/screens/usuarioComumIdoso/itensValidadeProximaUserComum.dart';
-import 'package:provider/provider.dart';
-import 'package:image_picker/image_picker.dart';
-
+import 'relatorioMonitoramento.dart';
 import 'abrirCamera.dart';
 
 class Produtos extends StatelessWidget {
@@ -13,10 +11,7 @@ class Produtos extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = context.watch<Produtoprovider>();
-
     return Scaffold(
-      //appBar: AppBar(title: Text("Produtos")),
       appBar: AppBar(
         title: Text(
           "Produtos",
@@ -29,9 +24,7 @@ class Produtos extends StatelessWidget {
         padding: EdgeInsets.all(24),
         child: Column(
           children: [
-            //pagina de tema de tela
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text(
                 'Ativar câmera',
                 style: TextStyle(
@@ -44,24 +37,20 @@ class Produtos extends StatelessWidget {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
-              tileColor: Colors
-                  .red[300], //Color(#hexa)//Colors.red[600],//Colors.redAccent[200],
+              tileColor: Colors.red[300],
               onTap: () {},
             ),
             Divider(),
             SizedBox(height: 20),
 
             SizedBox(
-              //LER LISTA DE ITENS DA NOTA FISCAL
               width: double.infinity,
               height: 60,
               child: ElevatedButton.icon(
                 onPressed: () async {
                   await showDialog(
-                    //criando dialogo de alerta para que o usuário tire a foto com algumas restrições
                     context: context,
                     builder: (BuildContext dialogContext) => AlertDialog(
-                    //builder: (BuildContext context) => AlertDialog(
                       icon: Image.asset(
                         'assets/images/exemploNF.JPG',
                         height: 200,
@@ -85,11 +74,15 @@ class Produtos extends StatelessWidget {
                         TextButton(
                           onPressed: () async {
                             Navigator.pop(dialogContext, "Entendi");
-                            await abrirCamera(context); // agora sim, o context de verdade da tela
+                            await abrirCamera(context);
                           },
-                          style: TextButton.styleFrom(backgroundColor: Colors.redAccent[400]),
-                          child: Text("Entendi", style: TextStyle(color: Colors.white)),
-
+                          style: TextButton.styleFrom(
+                            backgroundColor: Colors.redAccent[400],
+                          ),
+                          child: Text(
+                            "Entendi",
+                            style: TextStyle(color: Colors.white),
+                          ),
                         ),
                       ],
                     ),
@@ -115,7 +108,6 @@ class Produtos extends StatelessWidget {
             SizedBox(height: 5),
 
             SizedBox(
-              //LER ITEM INDIVIDUAL POR CAMERA OU ADICIONAR MANUALMENTE
               width: double.infinity,
               height: 60,
               child: ElevatedButton.icon(
@@ -131,7 +123,7 @@ class Produtos extends StatelessWidget {
                   "Adicionar item",
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
-                icon: Icon(Icons.add, size: 25), //view_in_ar
+                icon: Icon(Icons.add, size: 25),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.redAccent[400],
                   foregroundColor: Colors.white,
@@ -149,8 +141,7 @@ class Produtos extends StatelessWidget {
             Divider(),
 
             SizedBox(
-              //VISUALIZAR DISPENSA VIRTUAL
-              width: 350, //double.infinity,
+              width: 350,
               height: 60,
               child: ElevatedButton.icon(
                 onPressed: () {
@@ -179,8 +170,7 @@ class Produtos extends StatelessWidget {
             SizedBox(height: 10),
 
             SizedBox(
-              //VISUALIZAR ITENS COM VALIDADE PROXIMA
-              width: 350, //double.infinity,
+              width: 350,
               height: 60,
               child: ElevatedButton.icon(
                 onPressed: () {
@@ -209,17 +199,14 @@ class Produtos extends StatelessWidget {
             SizedBox(height: 10),
 
             SizedBox(
-              //VISUALIZAR ITENS FREQUENTES
-              width: 350, //double.infinity,
+              width: 350,
               height: 60,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //     builder: (context) => proximapagina(),
-                  //   ),
-                  // );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => itensFrequentes()),
+                  );
                 },
                 icon: const Icon(Icons.shopping_basket_outlined),
                 label: Text(
@@ -239,17 +226,16 @@ class Produtos extends StatelessWidget {
             SizedBox(height: 10),
 
             SizedBox(
-              //VISUALIZAR PAINEL DDE ECONOMIA
-              width: 350, //double.infinity,
+              width: 350,
               height: 60,
               child: ElevatedButton.icon(
                 onPressed: () {
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //     builder: (context) => proximapagina(),
-                  //   ),
-                  // );
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => relatorioMonitoramento(),
+                    ),
+                  );
                 },
                 icon: const Icon(Icons.show_chart),
                 label: Text(

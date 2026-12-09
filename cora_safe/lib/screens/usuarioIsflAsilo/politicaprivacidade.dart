@@ -6,10 +6,11 @@ class politicaPrivacidade extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(title: Text("Política de Privacidade")),
       appBar: AppBar(
-        title: Text("Política de Privacidade",
-            style: TextStyle(color: Colors.white, fontSize: 18)),
+        title: Text(
+          "Política de Privacidade",
+          style: TextStyle(color: Colors.white, fontSize: 18),
+        ),
         backgroundColor: Colors.redAccent[400],
         iconTheme: IconThemeData(color: Colors.white),
       ),
@@ -17,7 +18,7 @@ class politicaPrivacidade extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 2,),
+            SizedBox(height: 2),
             Padding(
               padding: const EdgeInsets.all(8),
               child: Column(
@@ -38,8 +39,8 @@ class politicaPrivacidade extends StatelessWidget {
                   ),
                   Text(
                     "As informações fornecidas são utilizadas apenas para:\n"
-                        "- Entrar em contato com você em resposta à sua solicitação;\n"
-                        "Prestar esclarecimentos ou enviar informações relacionadas ao serviço jurídico solicitado.\n",
+                    "- Entrar em contato com você em resposta à sua solicitação;\n"
+                    "Prestar esclarecimentos ou enviar informações relacionadas ao serviço jurídico solicitado.\n",
                     textAlign: TextAlign.justify,
                     style: TextStyle(color: Colors.black, fontSize: 15),
                   ),
@@ -116,6 +117,5 @@ class politicaPrivacidade extends StatelessWidget {
         ),
       ),
     );
-
   }
 }

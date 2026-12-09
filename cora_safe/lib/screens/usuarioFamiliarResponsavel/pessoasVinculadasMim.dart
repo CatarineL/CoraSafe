@@ -2,7 +2,6 @@ import 'package:cora_safe/classes/UsuarioProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-
 class pessoasVinculadasMim extends StatelessWidget {
   pessoasVinculadasMim({super.key});
 
@@ -24,32 +23,32 @@ class pessoasVinculadasMim extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-                'Dados de pessoa vínculada à mim:',
-                textAlign: TextAlign.justify,
-                style: TextStyle(color: Colors.black, fontSize: 15,)
+              'Dados de pessoa vínculada à mim:',
+              textAlign: TextAlign.justify,
+              style: TextStyle(color: Colors.black, fontSize: 15),
             ),
-            SizedBox(height: 50,),
+            SizedBox(height: 50),
             Text(
               'Nome do familiar: ${controller.nome}',
               textAlign: TextAlign.justify,
               style: TextStyle(color: Colors.black, fontSize: 15),
             ),
             Divider(),
-            SizedBox(height: 40,),
+            SizedBox(height: 40),
             Text(
               'E-mail do familiar: ${controller.emailFamiliar}',
               textAlign: TextAlign.justify,
               style: TextStyle(color: Colors.black, fontSize: 15),
             ),
             Divider(),
-            SizedBox(height: 40,),
+            SizedBox(height: 40),
             Text(
               'Telefone: ${controller.telefone.text}',
               textAlign: TextAlign.justify,
               style: TextStyle(color: Colors.black, fontSize: 15),
             ),
             Divider(),
-            SizedBox(height: 40,),
+            SizedBox(height: 40),
 
             Spacer(),
 

@@ -13,20 +13,14 @@ class adicionarItemCameraOuManual extends StatelessWidget {
     final nomeProduto = TextEditingController();
     final validadeProduto = TextEditingController();
 
-    //função de abrir a camera
     final ImagePicker picker = ImagePicker();
     Future<void> abrirCamera() async {
       final XFile? imagem = await picker.pickImage(source: ImageSource.camera);
 
       if (imagem != null) {
-
         controller.enviandoImagem(imagem);
-
-        //print(imagem.path);
       }
     }
-
-
 
     return Scaffold(
       appBar: AppBar(
@@ -38,11 +32,9 @@ class adicionarItemCameraOuManual extends StatelessWidget {
         iconTheme: IconThemeData(color: Colors.white),
       ),
 
-
       body: Container(
         padding: const EdgeInsets.all(24),
         child: Column(
-          //mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(height: 60),
             SizedBox(
@@ -58,7 +50,6 @@ class adicionarItemCameraOuManual extends StatelessWidget {
             ),
 
             SizedBox(
-              //LER ITEM INDIVIDUAL POR CAMERA
               width: double.infinity,
               height: 80,
               child: ElevatedButton.icon(
@@ -71,16 +62,20 @@ class adicionarItemCameraOuManual extends StatelessWidget {
                         height: 200,
                       ),
                       title: Text('Dicas para uma boa captura'),
-                      content:
-                      Text(
-                        'Para uma boa qualidade de imagem, observe o exemplo acima e se atente as seguintes sugestões:\n 1) Tire a imagem em um lugar iluminado;\n 2) Tente enquadrar a imagem na vertical, no sentido de leitura\n\nObs: um produto fracionado é aquele que é embalado pelo próprio supermercado, geralmente em bandejas com filme plástico e uma etiqueta contendo informações como nome e data de validade.', textAlign: TextAlign.justify),
+                      content: Text(
+                        'Para uma boa qualidade de imagem, observe o exemplo acima e se atente as seguintes sugestões:\n 1) Tire a imagem em um lugar iluminado;\n 2) Tente enquadrar a imagem na vertical, no sentido de leitura\n\nObs: um produto fracionado é aquele que é embalado pelo próprio supermercado, geralmente em bandejas com filme plástico e uma etiqueta contendo informações como nome e data de validade.',
+                        textAlign: TextAlign.justify,
+                      ),
                       actions: [
                         TextButton(
                           onPressed: () => Navigator.pop(context, "Cancelar"),
                           style: TextButton.styleFrom(
-                          backgroundColor: Colors.redAccent[400],
+                            backgroundColor: Colors.redAccent[400],
                           ),
-                          child: Text("Cancelar", style: TextStyle(color: Colors.white),),
+                          child: Text(
+                            "Cancelar",
+                            style: TextStyle(color: Colors.white),
+                          ),
                         ),
                         TextButton(
                           onPressed: () async {
@@ -90,10 +85,12 @@ class adicionarItemCameraOuManual extends StatelessWidget {
                           style: TextButton.styleFrom(
                             backgroundColor: Colors.redAccent[400],
                           ),
-                          child: Text("Entendi", style: TextStyle(color: Colors.white, )),
+                          child: Text(
+                            "Entendi",
+                            style: TextStyle(color: Colors.white),
+                          ),
                         ),
                       ],
-
                     ),
                   );
                 },
@@ -134,7 +131,6 @@ class adicionarItemCameraOuManual extends StatelessWidget {
               ),
             ),
             SizedBox(
-              //ITEM INDIVIDUAL MANUAL
               width: double.infinity,
               child: Card(
                 margin: const EdgeInsets.symmetric(vertical: 3),
@@ -164,12 +160,10 @@ class adicionarItemCameraOuManual extends StatelessWidget {
                         iconSize: 30,
                         color: Colors.redAccent[400],
                         onPressed: () {
-                          //concluir a adição
                           Produto produto = Produto(
                             nomeProduto: nomeProduto.text,
                             validadeProduto: validadeProduto.text,
                           );
-                          ////controller.adicionarProduto(produto);
                         },
                       ),
                     ],

@@ -1,6 +1,5 @@
-import 'package:cora_safe/screens/usuarioComumIdoso/perguntas.dart';
+import 'package:cora_safe/screens/usuarioComumIdoso/sobre.dart';
 import 'package:cora_safe/screens/usuarioComumIdoso/reportarproblema.dart';
-import 'package:cora_safe/screens/usuarioComumIdoso/versaoapp.dart';
 import 'package:flutter/material.dart';
 
 
@@ -39,7 +38,7 @@ class Ajuda extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => perguntas(),
+                    builder: (context) => Sobre(),
                   ),
                 );
 
@@ -66,15 +65,14 @@ class Ajuda extends StatelessWidget {
             ListTile(
               //leading: const Icon(Icons.account_circle),
               title: const Text('Versão ao Aplicativo'),
-              subtitle: Text('CoraSafe v1.0.0'),
+              subtitle: Text('CoraSafe v1.1.11'),
               onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => versaoApp(),
-                  ),
-                );
-
+                //Navigator.push(
+                //context,
+                //MaterialPageRoute(
+                //  builder: (context) => versaoApp(),
+                //),
+                //);
               },
             ),
 

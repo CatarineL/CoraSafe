@@ -16,13 +16,15 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 
 class relatorioMonitoramentoISFL extends StatefulWidget {
-  const relatorioMonitoramentoISFL ({super.key});
+  const relatorioMonitoramentoISFL({super.key});
 
   @override
-  State<relatorioMonitoramentoISFL> createState() => _relatorioMonitoramentoISFLState();
+  State<relatorioMonitoramentoISFL> createState() =>
+      _relatorioMonitoramentoISFLState();
 }
 
-class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL> {
+class _relatorioMonitoramentoISFLState
+    extends State<relatorioMonitoramentoISFL> {
   GlobalKey _relatorioMonitoramento = GlobalKey();
   @override
   void initState() {
@@ -34,8 +36,7 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
   }
 
   Future<void> carregarDados() async {
-    final idISFL = Provider
-        .of<InstituicaosflProvider>(
+    final idISFL = Provider.of<InstituicaosflProvider>(
       context,
       listen: false,
     ).idISFL.text;
@@ -72,18 +73,18 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
 
     final controlerDadosISFL = context.read<InstituicaosflProvider>();
     final Map<String, dynamic> verificaRelatorio =
-    await controller_relatorioSemanal.verificandoRelatorioSemanalISFL(
-      controlerDadosISFL.idISFL.text,
-      controller_relatorioSemanal.inicioSemana as String,
-      controller_relatorioSemanal.finalSemana as String,
-    );
+        await controller_relatorioSemanal.verificandoRelatorioSemanalISFL(
+          controlerDadosISFL.idISFL.text,
+          controller_relatorioSemanal.inicioSemana as String,
+          controller_relatorioSemanal.finalSemana as String,
+        );
     final Map<String, dynamic> verificaRelatorio_ =
-    await controller_relatorioSemanalSugestaoPrato
-        .verificandoRelatorioSemanal(
-      controlerDadosISFL.idISFL.text,
-      controller_relatorioSemanalSugestaoPrato.inicioSemana as String,
-      controller_relatorioSemanalSugestaoPrato.finalSemana as String,
-    );
+        await controller_relatorioSemanalSugestaoPrato
+            .verificandoRelatorioSemanal(
+              controlerDadosISFL.idISFL.text,
+              controller_relatorioSemanalSugestaoPrato.inicioSemana as String,
+              controller_relatorioSemanalSugestaoPrato.finalSemana as String,
+            );
 
     final bool ver = verificaRelatorio["encontrado"];
     final String idS = verificaRelatorio["idSemana"].toString();
@@ -94,7 +95,9 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
       await controller_relatorioSemanal.lendoConsumoDiario(int.parse(idS));
     }
     if (ver_ == true) {
-      await controller_relatorioSemanalSugestaoPrato.lendoSugestaoPratoDiario(int.parse(idS_));
+      await controller_relatorioSemanalSugestaoPrato.lendoSugestaoPratoDiario(
+        int.parse(idS_),
+      );
     }
 
     await itensConsumidosDiario();
@@ -108,7 +111,6 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
         int.parse(idS_),
       );
     }
-
   }
 
   DateTime conversaoDataIni(DateTime data_) {
@@ -149,18 +151,18 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
     ).format(dataFin);
 
     final Map<String, dynamic> verificaRelatorio =
-    await controller_relatorioSemanal.verificandoRelatorioSemanalISFL(
-      controlerDadosISFL.idISFL.text,
-      controller_relatorioSemanal.inicioSemana as String,
-      controller_relatorioSemanal.finalSemana as String,
-    );
+        await controller_relatorioSemanal.verificandoRelatorioSemanalISFL(
+          controlerDadosISFL.idISFL.text,
+          controller_relatorioSemanal.inicioSemana as String,
+          controller_relatorioSemanal.finalSemana as String,
+        );
 
     final Map<String, dynamic> verificaRelatorio_ =
-    await controller_relatorioSemanal.verificandoRelatorioSemanalISFL(
-      controlerDadosISFL.idISFL.text,
-      controller_relatorioSemanal.inicioSemana as String,
-      controller_relatorioSemanal.finalSemana as String,
-    );
+        await controller_relatorioSemanal.verificandoRelatorioSemanalISFL(
+          controlerDadosISFL.idISFL.text,
+          controller_relatorioSemanal.inicioSemana as String,
+          controller_relatorioSemanal.finalSemana as String,
+        );
 
     final bool ver = verificaRelatorio["encontrado"];
     final String idS = verificaRelatorio["idSemana"].toString();
@@ -172,7 +174,8 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
     print("Variável ver: $ver");
     if (ver == true) {
       return idS.toString();
-    } if (ver_ == true) {
+    }
+    if (ver_ == true) {
       return idS_.toString();
     } else {
       return "Id da semana não encontrado";
@@ -195,12 +198,12 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
     ).format(dataFinal);
 
     final Map<String, dynamic> verificaRelatorio_ =
-    await controller_relatorioSemanalSugestaoPrato
-        .verificandoRelatorioSemanalISFL(
-      controlerDadosISFL.idISFL.text,
-      controller_relatorioSemanalSugestaoPrato.inicioSemana as String,
-      controller_relatorioSemanalSugestaoPrato.finalSemana as String,
-    );
+        await controller_relatorioSemanalSugestaoPrato
+            .verificandoRelatorioSemanalISFL(
+              controlerDadosISFL.idISFL.text,
+              controller_relatorioSemanalSugestaoPrato.inicioSemana as String,
+              controller_relatorioSemanalSugestaoPrato.finalSemana as String,
+            );
 
     final bool ver_ = verificaRelatorio_["encontrado"];
     final String idS_ = verificaRelatorio_["idSemana"].toString();
@@ -215,8 +218,7 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
   Future<void> itensConsumidosDiario() async {
     final controller = context.read<Produtoprovider>();
     final controllerRelatorioSemanal = context.read<RelatorioSemanalProvider>();
-    final idISFL_ = Provider
-        .of<InstituicaosflProvider>(
+    final idISFL_ = Provider.of<InstituicaosflProvider>(
       context,
       listen: false,
     ).idISFL.text;
@@ -227,10 +229,12 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
         consumidosSexta = 0,
         consumidosSabado = 0,
         consumidosDomingo = 0;
-    DateTime inicioSemana = DateFormat('dd/MM/yyyy').parse(
-      controllerRelatorioSemanal.inicioSemana!,);
-    DateTime finalSemana = DateFormat('dd/MM/yyyy').parse(
-      controllerRelatorioSemanal.finalSemana!,);
+    DateTime inicioSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).parse(controllerRelatorioSemanal.inicioSemana!);
+    DateTime finalSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).parse(controllerRelatorioSemanal.finalSemana!);
     String idSem = await encontrandoIdSemana();
 
     for (final produto in controller.produtos) {
@@ -245,7 +249,8 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
           dataConsumo.day,
         );
 
-        bool pertenceSemana = !dataConsumoDia.isBefore(inicioSemana) &&
+        bool pertenceSemana =
+            !dataConsumoDia.isBefore(inicioSemana) &&
             !dataConsumoDia.isAfter(finalSemana);
 
         if (pertenceSemana) {
@@ -269,7 +274,6 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
       }
     }
 
-    //atribuindo os valores
     controllerRelatorioSemanal.segunda = consumidosSegunda;
     controllerRelatorioSemanal.terca = consumidosTerca;
     controllerRelatorioSemanal.quarta = consumidosQuarta;
@@ -292,7 +296,6 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
       controllerRelatorioSemanal.domingo,
     );
   }
-
 
   Future<void> itensSugestaoPratoDiario() async {
     final controller_sugestao_aceita = context
@@ -333,7 +336,6 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
       }
     }
 
-    //atribuindo os valores
     controllerRelatorioSemanalSugestaoPrato.segunda = statusSegunda;
     controllerRelatorioSemanalSugestaoPrato.terca = statusTerca;
     controllerRelatorioSemanalSugestaoPrato.quarta = statusQuarta;
@@ -342,8 +344,7 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
     controllerRelatorioSemanalSugestaoPrato.sabado = statusSabado;
     controllerRelatorioSemanalSugestaoPrato.domingo = statusDomingo;
 
-    await controllerRelatorioSemanalSugestaoPrato
-        .editandoConsumoSemanaISFL(
+    await controllerRelatorioSemanalSugestaoPrato.editandoConsumoSemanaISFL(
       int.parse(idSem),
       idISFL_,
       controllerRelatorioSemanalSugestaoPrato.inicioSemana!,
@@ -376,8 +377,8 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
 
     Future<void> baixarRelatorio() async {
       final RenderRepaintBoundary boundary =
-      _relatorioMonitoramento.currentContext!.findRenderObject()
-      as RenderRepaintBoundary;
+          _relatorioMonitoramento.currentContext!.findRenderObject()
+              as RenderRepaintBoundary;
 
       final ui.Image image = await boundary.toImage(pixelRatio: 3.0);
 
@@ -396,8 +397,8 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
 
     Future<void> compartilharRelatorio() async {
       final RenderRepaintBoundary boundary =
-      _relatorioMonitoramento.currentContext!.findRenderObject()
-      as RenderRepaintBoundary;
+          _relatorioMonitoramento.currentContext!.findRenderObject()
+              as RenderRepaintBoundary;
 
       final ui.Image image = await boundary.toImage(pixelRatio: 3.0);
 
@@ -481,10 +482,10 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
                           ),
                           BarChartRodData(
                             toY:
-                            (controllerRelatorioSemanalSugestaoPrato
-                                .segunda ??
-                                0)
-                                .toDouble(),
+                                (controllerRelatorioSemanalSugestaoPrato
+                                            .segunda ??
+                                        0)
+                                    .toDouble(),
                             color: Colors.redAccent[200],
                             width: 15,
                             borderRadius: BorderRadius.circular(4),
@@ -503,15 +504,14 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
                           ),
                           BarChartRodData(
                             toY:
-                            (controllerRelatorioSemanalSugestaoPrato
-                                .terca ??
-                                0)
-                                .toDouble(),
+                                (controllerRelatorioSemanalSugestaoPrato
+                                            .terca ??
+                                        0)
+                                    .toDouble(),
                             color: Colors.redAccent[200],
                             width: 15,
                             borderRadius: BorderRadius.circular(4),
                           ),
-
                         ],
                       ),
                       BarChartGroupData(
@@ -526,10 +526,10 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
                           ),
                           BarChartRodData(
                             toY:
-                            (controllerRelatorioSemanalSugestaoPrato
-                                .quarta ??
-                                0)
-                                .toDouble(),
+                                (controllerRelatorioSemanalSugestaoPrato
+                                            .quarta ??
+                                        0)
+                                    .toDouble(),
                             color: Colors.redAccent[200],
                             width: 15,
                             borderRadius: BorderRadius.circular(4),
@@ -548,10 +548,10 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
                           ),
                           BarChartRodData(
                             toY:
-                            (controllerRelatorioSemanalSugestaoPrato
-                                .quinta ??
-                                0)
-                                .toDouble(),
+                                (controllerRelatorioSemanalSugestaoPrato
+                                            .quinta ??
+                                        0)
+                                    .toDouble(),
                             color: Colors.redAccent[200],
                             width: 15,
                             borderRadius: BorderRadius.circular(4),
@@ -570,10 +570,10 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
                           ),
                           BarChartRodData(
                             toY:
-                            (controllerRelatorioSemanalSugestaoPrato
-                                .sexta ??
-                                0)
-                                .toDouble(),
+                                (controllerRelatorioSemanalSugestaoPrato
+                                            .sexta ??
+                                        0)
+                                    .toDouble(),
                             color: Colors.redAccent[200],
                             width: 15,
                             borderRadius: BorderRadius.circular(4),
@@ -592,10 +592,10 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
                           ),
                           BarChartRodData(
                             toY:
-                            (controllerRelatorioSemanalSugestaoPrato
-                                .sabado ??
-                                0)
-                                .toDouble(),
+                                (controllerRelatorioSemanalSugestaoPrato
+                                            .sabado ??
+                                        0)
+                                    .toDouble(),
                             color: Colors.redAccent[200],
                             width: 15,
                             borderRadius: BorderRadius.circular(4),
@@ -614,10 +614,10 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
                           ),
                           BarChartRodData(
                             toY:
-                            (controllerRelatorioSemanalSugestaoPrato
-                                .domingo ??
-                                0)
-                                .toDouble(),
+                                (controllerRelatorioSemanalSugestaoPrato
+                                            .domingo ??
+                                        0)
+                                    .toDouble(),
                             color: Colors.redAccent[200],
                             width: 15,
                             borderRadius: BorderRadius.circular(4),
@@ -679,7 +679,6 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
 
                   children: [
                     IconButton(
-                      //btn de baixar
                       icon: const Icon(Icons.file_download),
                       iconSize: 20,
                       onPressed: () async {
@@ -693,7 +692,6 @@ class _relatorioMonitoramentoISFLState extends State<relatorioMonitoramentoISFL>
                     ),
 
                     IconButton(
-                      //btn de compartilhar
                       icon: const Icon(Icons.share),
                       iconSize: 20,
                       onPressed: () async {

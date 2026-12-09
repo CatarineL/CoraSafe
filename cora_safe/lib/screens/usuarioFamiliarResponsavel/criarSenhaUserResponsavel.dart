@@ -1,11 +1,10 @@
 import 'package:cora_safe/classes/UsuarioFamiliarProvider.dart';
+import 'package:cora_safe/screens/usuarioFamiliarResponsavel/formularioInformacoesIdoso.dart';
 import 'package:cora_safe/screens/usuarioFamiliarResponsavel/loginUserFamiliar.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-
 class criarSenhaUserResponsavel extends StatelessWidget {
-
   criarSenhaUserResponsavel({super.key});
   TextEditingController confirmarSenha1 = TextEditingController();
   TextEditingController confirmarSenha2 = TextEditingController();
@@ -13,6 +12,7 @@ class criarSenhaUserResponsavel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = context.read<UsuariofamiliarProvider>();
+
     return Scaffold(
       body: Container(
         padding: const EdgeInsets.all(24),
@@ -32,7 +32,6 @@ class criarSenhaUserResponsavel extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
               child: TextFormField(
-                //recebendo o valor recebido pelo usuario em controller
                 obscureText: true,
                 controller: confirmarSenha2,
                 decoration: const InputDecoration(
@@ -47,19 +46,18 @@ class criarSenhaUserResponsavel extends StatelessWidget {
               width: double.infinity,
               height: 55,
               child: ElevatedButton(
-                onPressed: () {
-                  if (confirmarSenha1.text == confirmarSenha2.text){//verificando se as senhas são iguais
+                onPressed: () async {
+                  if (confirmarSenha1.text == confirmarSenha2.text) {
                     controller.senha.text = confirmarSenha2.text;
-                    controller.criarUsuario();
+                    await controller.criarUsuario();
 
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => LoginUserFamiliar(),
+                        builder: (context) => FormularioInformacoesIdoso(),
                       ),
                     );
                   }
-
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.redAccent[400],
@@ -70,7 +68,7 @@ class criarSenhaUserResponsavel extends StatelessWidget {
                 ),
                 child: const Text("Confirmar"),
               ),
-            )
+            ),
           ],
         ),
       ),

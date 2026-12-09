@@ -12,8 +12,10 @@ class perfilUser extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Perfil",
-            style: TextStyle(color: Colors.white, fontSize: 18)),
+        title: Text(
+          "Perfil",
+          style: TextStyle(color: Colors.white, fontSize: 18),
+        ),
         backgroundColor: Colors.redAccent[400],
         iconTheme: IconThemeData(color: Colors.white),
       ),
@@ -21,90 +23,62 @@ class perfilUser extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-
-            //pagina de meus dados
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text('Dados da Instituição'),
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => dadosInstituicao(),
-                  ),
+                  MaterialPageRoute(builder: (context) => dadosInstituicao()),
                 );
-
               },
             ),
             Divider(),
-            //segurança
+
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text('Segurança'),
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => Seguranca(),
-                  ),
+                  MaterialPageRoute(builder: (context) => Seguranca()),
                 );
-
               },
             ),
             Divider(),
-            //preferencias
+
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text('Preferências'),
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => preferencias(),
-                  ),
+                  MaterialPageRoute(builder: (context) => preferencias()),
                 );
-
               },
             ),
             Divider(),
-            //acessibilidade
+
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text('Acessibilidade'),
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => Acessibilidade(),
-                  ),
+                  MaterialPageRoute(builder: (context) => Acessibilidade()),
                 );
-
               },
             ),
             Divider(),
-            //ajuda
+
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text('Ajuda'),
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => Ajuda(),
-                  ),
+                  MaterialPageRoute(builder: (context) => Ajuda()),
                 );
-
               },
             ),
             Divider(),
-            //sair - botão
-            ListTile(
-              //leading: const Icon(Icons.account_circle),
-              title: const Text('Sair'),
-              onTap: () {
 
-              },
-            ),
+            ListTile(title: const Text('Sair'), onTap: () {}),
             Spacer(),
             Padding(
               padding: const EdgeInsets.only(bottom: 16),
@@ -117,7 +91,6 @@ class perfilUser extends StatelessWidget {
             ),
 
             const SizedBox(height: 24),
-
           ],
         ),
       ),

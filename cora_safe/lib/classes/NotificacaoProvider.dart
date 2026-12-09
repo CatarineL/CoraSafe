@@ -7,9 +7,7 @@ import 'package:intl/intl.dart';
 
 class NotificacaoProvider extends ChangeNotifier {
   List<Notificacao> notificacoes = [];
-  //metodos
 
-  //criarNotificacao() : void
   Future<void> criarNotificacao(
     String? idUsuario,
     String? idUsuarioFamiliar,
@@ -18,7 +16,7 @@ class NotificacaoProvider extends ChangeNotifier {
     String mensagem,
     String status,
     DateTime dataC,
-    String? idMed_fk
+    String? idMed_fk,
   ) async {
     final url = Uri.parse('http://192.168.0.3:8000/notificacao');
 
@@ -37,7 +35,7 @@ class NotificacaoProvider extends ChangeNotifier {
         "Mensagem": mensagem,
         "Status": status,
         "dataCriacao": DateFormat('yyyy-MM-dd').format(dataC),
-        "idMedicamento_fk": idMed_fk
+        "idMedicamento_fk": idMed_fk,
       }),
     );
     print('Status da verificação: ${response.statusCode}');
@@ -59,7 +57,7 @@ class NotificacaoProvider extends ChangeNotifier {
 
     if (response.statusCode == 200 || response.statusCode == 201) {
       final saidaDados = jsonDecode(utf8.decode(response.bodyBytes));
-      if (saidaDados == null){
+      if (saidaDados == null) {
         return null;
       }
       return saidaDados.toString();
@@ -69,7 +67,9 @@ class NotificacaoProvider extends ChangeNotifier {
     }
   }
 
-  Future<String?> retornoIdNotificacaoMedicamento(String idMedicamentoFK) async {
+  Future<String?> retornoIdNotificacaoMedicamento(
+    String idMedicamentoFK,
+  ) async {
     final url = Uri.parse(
       'http://192.168.0.3:8000/retornoIDNotificacaoMed?idMed_fk=$idMedicamentoFK',
     );
@@ -78,7 +78,7 @@ class NotificacaoProvider extends ChangeNotifier {
 
     if (response.statusCode == 200 || response.statusCode == 201) {
       final saidaDados = jsonDecode(utf8.decode(response.bodyBytes));
-      if (saidaDados == null){
+      if (saidaDados == null) {
         return null;
       }
       return saidaDados.toString();
@@ -101,6 +101,7 @@ class NotificacaoProvider extends ChangeNotifier {
       return false;
     }
   }
+
   Future<bool> verificaNotificacaoMedicamento(String idMedFK) async {
     final url = Uri.parse(
       'http://192.168.0.3:8000/verificaNotificacaoMed?idMed_fk=$idMedFK',
@@ -148,7 +149,7 @@ class NotificacaoProvider extends ChangeNotifier {
           dataCriacao: item["dataCriacao"] != null
               ? DateTime.tryParse(item["dataCriacao"].toString())
               : null,
-          idMedicamento_fk: item["idMedicamento_fk"]?.toString()
+          idMedicamento_fk: item["idMedicamento_fk"]?.toString(),
         );
       }).toList();
 
@@ -194,7 +195,7 @@ class NotificacaoProvider extends ChangeNotifier {
           dataCriacao: item["dataCriacao"] != null
               ? DateTime.tryParse(item["dataCriacao"].toString())
               : null,
-          idMedicamento_fk: item["idMedicamento_fk"]?.toString() ?? ''
+          idMedicamento_fk: item["idMedicamento_fk"]?.toString() ?? '',
         );
       }).toList();
 
@@ -209,16 +210,14 @@ class NotificacaoProvider extends ChangeNotifier {
     }
   }
 
-  //atualizando not
-  Future<void> atualizaNotificacao(int idNotificacao, String mens) async{
+  Future<void> atualizaNotificacao(int idNotificacao, String mens) async {
     final url = Uri.parse(
       'http://192.168.0.3:8000/atualiza_notificacao/$idNotificacao',
     );
     final response = await http.put(
       url,
       headers: {"Content-Type": "application/json"},
-      body: jsonEncode({"idNotificacao": idNotificacao,
-        "Mensagem": mens}),
+      body: jsonEncode({"idNotificacao": idNotificacao, "Mensagem": mens}),
     );
 
     if (response.statusCode == 200 || response.statusCode == 201) {

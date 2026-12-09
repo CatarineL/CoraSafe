@@ -11,7 +11,6 @@ from fastapi import APIRouter, Depends, HTTPException
 
 #configuração da rota
 rotarestricao_usuario_comum = APIRouter()
-#SessionLocal = sessionmaker(bind=engine)
 
 DATABASE_URL = ""
 
@@ -25,7 +24,6 @@ SessionLocal = sessionmaker(bind=engine)
 Base_RestricaoUsuario = declarative_base()
 
 
-#model (tabela) de Usuario Comum (Pessoa 60+)
 class RestricaoUsuario(Base_RestricaoUsuario):
     __tablename__ = "restricao_usuario"
 
@@ -34,12 +32,10 @@ class RestricaoUsuario(Base_RestricaoUsuario):
     idUsuario_fk = Column("idusuario_fk", Integer)
    
 
-#schema (tabela) de Usuario Comum (Pessoa 60+)
 class RestricaoUsuarioSchema(BaseModel):
     idRestricao: int
     idUsuario_fk: int
     
-#cria tabela de Usuario no banco (se não existir)
 Base_RestricaoUsuario.metadata.create_all(bind=engine)
 
 
@@ -50,7 +46,6 @@ def get_db():
     finally:
         db.close()
 
-#metodo de criação de usuario comum
 @rotarestricao_usuario_comum.post("/restricao_usuario")
 def criarRestricao(restricao_usuario: RestricaoUsuarioSchema, db: Session = Depends(get_db)):
     db = SessionLocal()

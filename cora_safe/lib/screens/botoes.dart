@@ -1,6 +1,4 @@
 import 'package:cora_safe/classes/UsuarioProvider.dart';
-import 'package:cora_safe/screens/usuarioComumIdoso/criarSenhaUsuarioComum.dart';
-import 'package:cora_safe/screens/usuarioComumIdoso/excluirconta.dart';
 import 'package:cora_safe/screens/usuarioComumIdoso/loginUserComum.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';

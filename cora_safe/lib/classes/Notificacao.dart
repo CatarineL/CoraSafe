@@ -1,29 +1,33 @@
-class Notificacao{
+class Notificacao {
+  int idNotificacao;
+  String? idUsuario_fk;
+  String? idUsuarioFamiliar_fk;
+  String? idISFL_fk;
+  String? idProduto_fk;
+  String Mensagem;
+  String Status;
+  DateTime? dataCriacao;
+  String? idMedicamento_fk;
 
-  String mensagem;
-  bool status;
-  String dataCriacao;
+  Notificacao({
+    this.idNotificacao = 0,
+    this.idUsuario_fk = '',
+    this.idUsuarioFamiliar_fk = '',
+    this.idISFL_fk = '',
+    this.idProduto_fk = '',
+    this.Mensagem = '',
+    this.Status = '',
+    this.dataCriacao,
+    this.idMedicamento_fk = '',
+  });
 
-
-  //classe construtor
-  Notificacao(
-    this.mensagem,
-    this.status,
-    this.dataCriacao
-  );
-
-  //metodos
-  //- criarNotificacao() : void
-  void criarNotificacao(){}
-
-  // - editarNotificacao() : void
-  void editarNotificacao()  {}
-
-  // + visualizarNotificacao() : void
-  void visualizarNotificacao(){}
-
-  // + excluirNotificacao() : void
-  void excluirNotificacao() {}
-
-
+  int get idnotificacao => idNotificacao;
+  String? get idusuario_fk => idUsuario_fk;
+  String? get idusuariofamiliar_fk => idUsuarioFamiliar_fk;
+  String? get idisfl_fk => idISFL_fk;
+  String? get idproduto_fk => idProduto_fk;
+  String get mensagem => Mensagem;
+  String get status => Status;
+  DateTime? get datacriacao => dataCriacao;
+  String? get idmedicamento_fk => idMedicamento_fk;
 }

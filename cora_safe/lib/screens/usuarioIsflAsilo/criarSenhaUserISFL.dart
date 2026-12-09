@@ -3,10 +3,10 @@ import 'package:cora_safe/screens/usuarioIsflAsilo/loginUserISFL.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-
 class criarSenhaUserISFL extends StatelessWidget {
-
   criarSenhaUserISFL({super.key});
+  TextEditingController confirmarSenha1 = TextEditingController();
+  TextEditingController confirmarSenha2 = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +20,7 @@ class criarSenhaUserISFL extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
               child: TextFormField(
                 obscureText: true,
-                controller: controller.senha,
+                controller: confirmarSenha1,
                 decoration: const InputDecoration(
                   border: UnderlineInputBorder(),
                   labelText: 'Criar senha:',
@@ -32,7 +32,7 @@ class criarSenhaUserISFL extends StatelessWidget {
               child: TextFormField(
                 //recebendo o valor recebido pelo usuario em controller
                 obscureText: true,
-                controller: controller.senha,
+                controller: confirmarSenha2,
                 decoration: const InputDecoration(
                   border: UnderlineInputBorder(),
                   labelText: 'Confirmar senha:',
@@ -45,15 +45,16 @@ class criarSenhaUserISFL extends StatelessWidget {
               width: double.infinity,
               height: 55,
               child: ElevatedButton(
-                onPressed: () {
-                  print("Botão clicado");
-                  controller.criarISFL();
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => LoginUserISFL(),
-                    ),
-                  );
+                onPressed: () async {
+                  if (confirmarSenha1.text == confirmarSenha2.text) {
+                    controller.senha.text = confirmarSenha2.text;
+                    await controller.criarISFL();
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => LoginUserISFL()),
+                    );
+                  }
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.redAccent[400],

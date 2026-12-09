@@ -11,7 +11,6 @@ from fastapi import APIRouter, Depends, HTTPException
 
 #configuração da rota
 rotasugestao_prato = APIRouter()
-#SessionLocal = sessionmaker(bind=engine)
 
 DATABASE_URL = ""
 
@@ -21,11 +20,8 @@ engine = create_engine(DATABASE_URL)
 #sessão
 SessionLocal = sessionmaker(bind=engine)
 
-#base de Usuario comum
 Base_SugestaoPrato = declarative_base()
 
-
-#model (tabela) de Usuario Comum (Pessoa 60+)
 class SugestaoPrato(Base_SugestaoPrato):
     __tablename__ = "sugestaoprato"
 
@@ -36,11 +32,9 @@ class SugestaoPrato(Base_SugestaoPrato):
     linkPrato = Column("linkprato", String)
    
 
-#schema (tabela) de Usuario Comum (Pessoa 60+)
 class SugestaoPratoSchema(BaseModel):
     restricao: str
     
-#cria tabela de Usuario no banco (se não existir)
 Base_SugestaoPrato.metadata.create_all(bind=engine)
 
 
@@ -53,12 +47,10 @@ def get_db():
 
 
 
-#metodo de criação de usuario comum
 @rotasugestao_prato.post("/sugestao_prato")
 def lendoItens(prato: SugestaoPratoSchema, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(SugestaoPrato)
         print("RESTRIÇÃO RECEBIDA:", repr(prato.restricao))
         todos = db.query(SugestaoPrato).all()

@@ -1,5 +1,3 @@
-import ast
-import json
 from typing import Optional
 from fastapi import Depends, FastAPI, Form, HTTPException, UploadFile
 import numpy as np
@@ -11,7 +9,6 @@ from fastapi import APIRouter, Depends, HTTPException
 
 #configuração da rota
 rotaRelatorioSemanalSugestaoPrato = APIRouter()
-
 
 DATABASE_URL = ""
 
@@ -25,7 +22,6 @@ SessionLocal = sessionmaker(bind=engine)
 Base_relatorioSemanal = declarative_base()
 
 
-#model (tabela) de Produto
 class RelatorioSemanalSugestaoPrato(Base_relatorioSemanal):
     __tablename__ = "relatoriosemanalsugestaoprato" 
 
@@ -44,7 +40,6 @@ class RelatorioSemanalSugestaoPrato(Base_relatorioSemanal):
     domingo = Column("domingo", Integer)
 
     
-#schema para produto dos usuarios - lendo itens
 class RelatorioSemanalSugestaoPratoSchema(BaseModel):
     idUsuario_fk: Optional[int] = None
     idUsuarioFamiliar_fk: Optional[int] = None
@@ -177,7 +172,6 @@ def verificaRelatorioSemanal(semana: RelatorioSemanalSugestaoPratoSchema, db: Se
 def editando_relatorioSemanal(idsemana:  int, dados_novos: atualizandoRelatorioSemanalSugestaoPratoUserComum, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(RelatorioSemanalSugestaoPrato)
         relatorio = consulta.filter(RelatorioSemanalSugestaoPrato.idSemana == idsemana).first()
         
@@ -199,7 +193,6 @@ def editando_relatorioSemanal(idsemana:  int, dados_novos: atualizandoRelatorioS
 def editando_relatorioSemanal(idsemana:  int, dados_novos: atualizandoRelatorioSemanalSugestaoPratoISFL, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(RelatorioSemanalSugestaoPrato)
         relatorio = consulta.filter(RelatorioSemanalSugestaoPrato.idSemana == idsemana).first()
         
@@ -222,7 +215,6 @@ def editando_relatorioSemanal(idsemana:  int, dados_novos: atualizandoRelatorioS
 def lendo_relatorio(idsemana:  int, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(RelatorioSemanalSugestaoPrato)
         relatorio = consulta.filter(RelatorioSemanalSugestaoPrato.idSemana == idsemana).first()
         

@@ -1,8 +1,7 @@
 import 'package:cora_safe/screens/usuarioIsflAsilo/alterarsenha.dart';
-import 'package:cora_safe/screens/usuarioIsflAsilo/excluirconta.dart';
+
 import 'package:cora_safe/screens/usuarioIsflAsilo/politicaprivacidade.dart';
 import 'package:flutter/material.dart';
-
 
 class Seguranca extends StatelessWidget {
   Seguranca({super.key});
@@ -11,8 +10,10 @@ class Seguranca extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Segurança",
-            style: TextStyle(color: Colors.white, fontSize: 18)),
+        title: Text(
+          "Segurança",
+          style: TextStyle(color: Colors.white, fontSize: 18),
+        ),
         backgroundColor: Colors.redAccent[400],
         iconTheme: IconThemeData(color: Colors.white),
       ),
@@ -20,25 +21,18 @@ class Seguranca extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-
-            //pagina de alterar senha
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text('Alterar senha'),
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => alterarsenha(),
-                  ),
+                  MaterialPageRoute(builder: (context) => alterarsenha()),
                 );
-
               },
             ),
             Divider(),
-            //Política de Privacidade
+
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text('Política de Privacidade'),
               onTap: () {
                 Navigator.push(
@@ -47,18 +41,11 @@ class Seguranca extends StatelessWidget {
                     builder: (context) => politicaPrivacidade(),
                   ),
                 );
-
               },
             ),
             Divider(),
-            //Excluir conta
-            ListTile(
-              //leading: const Icon(Icons.account_circle),
-              title: const Text('Excluir conta'),
-              onTap: () {
 
-              },
-            ),
+            ListTile(title: const Text('Excluir conta'), onTap: () {}),
 
             Spacer(),
             Padding(
@@ -72,11 +59,9 @@ class Seguranca extends StatelessWidget {
             ),
 
             const SizedBox(height: 24),
-
           ],
         ),
       ),
     );
   }
-
 }

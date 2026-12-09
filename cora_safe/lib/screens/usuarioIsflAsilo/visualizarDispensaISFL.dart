@@ -3,7 +3,6 @@ import 'package:cora_safe/classes/ProdutoProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-
 import '../../classes/Notificacao.dart';
 import '../../classes/NotificacaoProvider.dart';
 
@@ -20,23 +19,19 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
   void initState() {
     super.initState();
 
-    //variaveis
     final idISFL = Provider.of<InstituicaosflProvider>(
       context,
       listen: false,
     ).idISFL.text;
 
-    //chamada das funções e incluindo os parametros
     Provider.of<Produtoprovider>(context, listen: false).lendoItensISFL(idISFL);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      //variaveis
       final idISFL = Provider.of<InstituicaosflProvider>(
         context,
         listen: false,
       ).idISFL.text;
 
-      //chamada das funções e incluindo os parametros
       int diferencaDiasNotificacao = 0;
       var mensagem = "";
       DateTime agora = DateTime.now();
@@ -55,10 +50,10 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
           var data = DateFormat('dd/MM/yyyy').parse(validade!);
           diferencaDiasNotificacao = data.difference(DateTime.now()).inDays;
           bool verifica;
-          //preenchendo as listas
+
           if (diferencaDiasNotificacao == 0 || diferencaDiasNotificacao == 1) {
             mensagem =
-            "${produto.nomeProduto} - Válido até ${produto.validadeProduto}";
+                "${produto.nomeProduto} - Válido até ${produto.validadeProduto}";
             controllerNotificacao.idISFL_fk = idISFL;
             controllerNotificacao.idProduto_fk = produto.idProduto;
             controllerNotificacao.Mensagem = mensagem;
@@ -73,28 +68,27 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
             print('Notificação já existe: $verifica');
             print('idUsuario já existe: $idISFL');
 
-            if (verifica == false && produto.validadeProduto!=null) {
+            if (verifica == false && produto.validadeProduto != null) {
               print('Criando notificação para ${produto.nomeProduto}');
               print(
                 'ID enviado na notificação: '
-                    '"${controllerNotificacao.idUsuario_fk}"',
+                '"${controllerNotificacao.idUsuario_fk}"',
               );
               await controllerNotificacaoProvider.criarNotificacao(
-                  null,
-                  null,
-                  controllerNotificacao.idISFL_fk!,
-                  controllerNotificacao.idProduto_fk!,
-                  controllerNotificacao.Mensagem,
-                  controllerNotificacao.Status,
-                  controllerNotificacao.dataCriacao!,
-                  null
+                null,
+                null,
+                controllerNotificacao.idISFL_fk!,
+                controllerNotificacao.idProduto_fk!,
+                controllerNotificacao.Mensagem,
+                controllerNotificacao.Status,
+                controllerNotificacao.dataCriacao!,
+                null,
               );
-
             }
           } else if (diferencaDiasNotificacao > 1 &&
               diferencaDiasNotificacao <= 3) {
             mensagem =
-            "${produto.nomeProduto} - Válido até ${produto.validadeProduto}";
+                "${produto.nomeProduto} - Válido até ${produto.validadeProduto}";
             controllerNotificacao.idISFL_fk = idISFL;
             controllerNotificacao.idProduto_fk = produto.idProduto;
             controllerNotificacao.Mensagem = mensagem;
@@ -109,23 +103,22 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
             print('Notificação já existe: $verifica');
             print('idUsuario já existe: $idISFL');
 
-            if (verifica == false && produto.validadeProduto!=null) {
+            if (verifica == false && produto.validadeProduto != null) {
               print('Criando notificação para ${produto.nomeProduto}');
               print(
                 'ID enviado na notificação: '
-                    '"${controllerNotificacao.idUsuario_fk}"',
+                '"${controllerNotificacao.idUsuario_fk}"',
               );
               await controllerNotificacaoProvider.criarNotificacao(
-                  null,
-                  null,
-                  controllerNotificacao.idISFL_fk!,
-                  controllerNotificacao.idProduto_fk!,
-                  controllerNotificacao.Mensagem,
-                  controllerNotificacao.Status,
-                  controllerNotificacao.dataCriacao!,
-                  null
+                null,
+                null,
+                controllerNotificacao.idISFL_fk!,
+                controllerNotificacao.idProduto_fk!,
+                controllerNotificacao.Mensagem,
+                controllerNotificacao.Status,
+                controllerNotificacao.dataCriacao!,
+                null,
               );
-
             }
           }
         }
@@ -136,6 +129,7 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
   @override
   Widget build(BuildContext context) {
     final controllerProduto = context.watch<Produtoprovider>();
+    final controllerNotificacaoProvider = context.watch<NotificacaoProvider>();
 
     return Scaffold(
       appBar: AppBar(
@@ -166,7 +160,7 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
                     String dataAtual = hoje.toIso8601String();
                     setState(() {
                       produto.statusProduto = novoValor ?? false;
-                      //metodo de atualizar status
+
                       controllerProduto.editarProduto(
                         produto.idProduto,
                         produto.nomeProduto,
@@ -176,7 +170,7 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
                       );
                     });
                   },
-                  //shape: const CircleBorder(),
+
                   activeColor: Colors.black,
                   checkColor: Colors.white,
                 ),
@@ -192,7 +186,6 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
 
                   children: [
                     IconButton(
-                      //btn de edição
                       icon: const Icon(Icons.edit),
                       iconSize: 20,
                       onPressed: () async {
@@ -233,7 +226,6 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
                                       locale: const Locale('pt', 'BR'),
                                     ));
                                     if (data != null) {
-                                      //formatando a data escolhida
                                       dataValidade.text =
                                           "${data.day.toString().padLeft(2, '0')}/"
                                           "${data.month.toString().padLeft(2, '0')}/"
@@ -245,15 +237,44 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
                                 TextButton(
                                   onPressed: () async {
                                     Navigator.pop(dialogContext, "Confirmar");
-
+                                    bool verifica;
+                                    String mensagem;
                                     controllerProduto.editarProduto(
                                       produto.idProduto,
                                       nomeProdutoNovo.text,
                                       dataValidade.text,
-                                      produto.dataConsumo!,
+                                      produto.dataConsumo,
                                       produto.statusProduto ?? false,
-
                                     );
+
+                                    verifica =
+                                        await (controllerNotificacaoProvider
+                                            .verificaNotificacaoProduto(
+                                              produto.idProduto!,
+                                            ));
+
+                                    mensagem =
+                                        "${nomeProdutoNovo.text} - Válido até: ${dataValidade.text}";
+
+                                    if (verifica == true) {
+                                      String? idNot =
+                                          await controllerNotificacaoProvider
+                                              .retornoIdNotificacaoProduto(
+                                                produto.idProduto,
+                                              );
+
+                                      if (idNot != null) {
+                                        await controllerNotificacaoProvider
+                                            .atualizaNotificacao(
+                                              int.parse(idNot),
+                                              mensagem,
+                                            );
+                                      } else {
+                                        print(
+                                          "ID da notificação não encontrado para o produto",
+                                        );
+                                      }
+                                    }
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       const SnackBar(
                                         content: Text('Atualizado!'),
@@ -293,7 +314,10 @@ class _visualizacaoDispensaISFLState extends State<visualizacaoDispensaISFL> {
                         controllerProduto.excluirProduto(produto.idProduto);
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Produto excluído com sucesso!', style: TextStyle(color: Colors.white),),
+                            content: Text(
+                              'Produto excluído com sucesso!',
+                              style: TextStyle(color: Colors.white),
+                            ),
                             backgroundColor: Colors.redAccent,
                           ),
                         );

@@ -7,38 +7,36 @@ import 'package:provider/provider.dart';
 import '../../classes/Notificacao.dart';
 import '../../classes/NotificacaoProvider.dart';
 
-
 class visualizarMedicamentosISFL extends StatefulWidget {
   const visualizarMedicamentosISFL({super.key});
 
   @override
-  State<visualizarMedicamentosISFL> createState() => _visualizarMedicamentosISFLState();
+  State<visualizarMedicamentosISFL> createState() =>
+      _visualizarMedicamentosISFLState();
 }
 
-class _visualizarMedicamentosISFLState extends State<visualizarMedicamentosISFL> {
+class _visualizarMedicamentosISFLState
+    extends State<visualizarMedicamentosISFL> {
   @override
   void initState() {
     super.initState();
-    //variaveis
+
     final idISFL = Provider.of<InstituicaosflProvider>(
       context,
       listen: false,
     ).idISFL.text;
 
-    //chamada das funções e incluindo os parametros
     Provider.of<MedicamentoProvider>(
       context,
       listen: false,
     ).lendoItensISFL(idISFL);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      //variaveis
       final idISFL = Provider.of<InstituicaosflProvider>(
         context,
         listen: false,
-      ).idISFL.text;;
-
-      //chamada das funções e incluindo os parametros
+      ).idISFL.text;
+      ;
 
       var mensagem = "";
       DateTime agora = DateTime.now();
@@ -58,7 +56,7 @@ class _visualizarMedicamentosISFLState extends State<visualizarMedicamentosISFL>
           pordia = (24 / medicamento.horarioMedicamentoIntervalo!).floor();
         }
         mensagem =
-        "${medicamento.nomeMedicamento}\nConsumir ${pordia}x por dia";
+            "${medicamento.nomeMedicamento}\nConsumir ${pordia}x por dia";
         controllerNotificacao.idMedicamento_fk = medicamento.idMedicamento;
         controllerNotificacao.Mensagem = mensagem;
         controllerNotificacao.dataCriacao = agora;
@@ -70,12 +68,14 @@ class _visualizarMedicamentosISFLState extends State<visualizarMedicamentosISFL>
         print('Notificação já existe: $verifica');
 
         print('ID do usuário antes de criar a notificação: $idISFL');
-        print('Intervalo do medicamento: ${medicamento.horarioMedicamentoIntervalo}');
+        print(
+          'Intervalo do medicamento: ${medicamento.horarioMedicamentoIntervalo}',
+        );
         print('Mensagem montada: "$mensagem"');
         print('Mensagem enviada: "$mensagem"');
         print('Frequência calculada: $pordia');
-        if (verifica == false && medicamento.horarioMedicamentoIntervalo!=null) {
-
+        if (verifica == false &&
+            medicamento.horarioMedicamentoIntervalo != null) {
           await controllerNotificacaoProvider.criarNotificacao(
             null,
             null,
@@ -89,7 +89,6 @@ class _visualizarMedicamentosISFLState extends State<visualizarMedicamentosISFL>
         }
       }
     });
-
   }
 
   @override
@@ -111,18 +110,17 @@ class _visualizarMedicamentosISFLState extends State<visualizarMedicamentosISFL>
         child: ListView.builder(
           itemCount: controller.medicamentos.length,
           itemBuilder: (context, index) {
-            //Produto produto = produtos[index];
             final medicamento = controller.medicamentos[index];
             int pordia = 0;
-            if (horarioMedicamento!=null && medicamento.horarioMedicamentoIntervalo!=null){
-              pordia = (24/medicamento.horarioMedicamentoIntervalo!).floor();
+            if (horarioMedicamento != null &&
+                medicamento.horarioMedicamentoIntervalo != null) {
+              pordia = (24 / medicamento.horarioMedicamentoIntervalo!).floor();
             }
 
             return Card(
               margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
 
               child: ListTile(
-
                 title: Text(medicamento.nomeMedicamento),
 
                 subtitle: Text(
@@ -149,12 +147,13 @@ class _visualizarMedicamentosISFLState extends State<visualizarMedicamentosISFL>
                                   text: medicamento.validadeMedicamento,
                                 );
                             TextEditingController paraQuem =
-                            TextEditingController(
-                              text: medicamento.para,
-                            );
+                                TextEditingController(text: medicamento.para);
                             TextEditingController intervaloMed =
                                 TextEditingController(
-                                  text: medicamento.horarioMedicamentoIntervalo?.toString() ?? '',
+                                  text:
+                                      medicamento.horarioMedicamentoIntervalo
+                                          ?.toString() ??
+                                      '',
                                 );
                             var data;
 
@@ -194,13 +193,11 @@ class _visualizarMedicamentosISFLState extends State<visualizarMedicamentosISFL>
                                       locale: const Locale('pt', 'BR'),
                                     ));
                                     if (data != null) {
-                                      //formatando a data escolhida
                                       dataValidadeMedicamento.text =
                                           "${data.day.toString().padLeft(2, '0')}/"
                                           "${data.month.toString().padLeft(2, '0')}/"
                                           "${data.year}";
                                     }
-
                                   },
                                 ),
 
@@ -250,7 +247,6 @@ class _visualizarMedicamentosISFLState extends State<visualizarMedicamentosISFL>
                       icon: const Icon(Icons.delete),
                       iconSize: 20,
                       onPressed: () {
-                        //função de excluir
                         controller.excluirMedicamento(
                           int.parse(medicamento.idMedicamento),
                         );

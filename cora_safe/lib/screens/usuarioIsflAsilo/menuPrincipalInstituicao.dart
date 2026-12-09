@@ -1,43 +1,189 @@
+import 'package:cora_safe/classes/InstituicaoSFLProvider.dart';
 import 'package:cora_safe/screens/usuarioIsflAsilo/ajuda.dart';
-import 'package:cora_safe/screens/usuarioIsflAsilo/doacoes.dart';
+import 'package:cora_safe/screens/usuarioIsflAsilo/doacao_hortaComunitaria.dart';
+import 'package:cora_safe/screens/usuarioIsflAsilo/doacao_mercado.dart';
 import 'package:cora_safe/screens/usuarioIsflAsilo/medicamentos.dart';
-import 'package:cora_safe/screens/usuarioIsflAsilo/paineleconomia.dart';
 import 'package:cora_safe/screens/usuarioIsflAsilo/perfil.dart';
 import 'package:cora_safe/screens/usuarioIsflAsilo/pratodia.dart';
 import 'package:cora_safe/screens/usuarioIsflAsilo/produtos.dart';
-import 'package:cora_safe/screens/usuarioIsflAsilo/visualizacaoProdutosIdoso.dart';
-import 'package:cora_safe/screens/usuarioIsflAsilo/sobre.dart';
+import 'package:cora_safe/screens/usuarioIsflAsilo/doacao_farmacia.dart';
+import 'package:cora_safe/screens/usuarioIsflAsilo/doacao_prefeitura.dart';
+import 'package:cora_safe/screens/usuarioIsflAsilo/pedidosDoacoes.dart';
+import 'package:cora_safe/screens/usuarioIsflAsilo/relatorioMonitoramentoISFL.dart';
+import 'package:cora_safe/screens/usuarioIsflAsilo/restricaoISFL.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
+import '../../classes/NotificacaoProvider.dart';
+import '../../classes/RelatorioSemanalProvider.dart';
+import '../../classes/RelatorioSemanalSugestaoPratoProvider.dart';
 
-void main() => runApp(const MenuPrincipalInstituicao());
-
-class MenuPrincipalInstituicao extends StatelessWidget {
+class MenuPrincipalInstituicao extends StatefulWidget {
   const MenuPrincipalInstituicao({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: DrawerExample(),
-    );
-  }
+  State<MenuPrincipalInstituicao> createState() =>
+      _MenuPrincipalInstituicaoState();
 }
 
-class DrawerExample extends StatefulWidget {
-  const DrawerExample({super.key});
-
+class _MenuPrincipalInstituicaoState extends State<MenuPrincipalInstituicao> {
   @override
-  State<DrawerExample> createState() => _DrawerExampleState();
-}
+  void initState() {
+    super.initState();
+    carregarDadosISFL();
+    verificacao();
+  }
 
-class _DrawerExampleState extends State<DrawerExample> {
-  String selectedPage = '';
-  int currentPageIndex = 0;
+  String paginaAtual = '';
+  int telaAtual = 0;
+
+  Future<void> carregarDadosISFL() async {
+    final idISFL_ = Provider.of<InstituicaosflProvider>(
+      context,
+      listen: false,
+    ).idISFL.text;
+
+    try {
+      final notificacoes = await Provider.of<NotificacaoProvider>(
+        context,
+        listen: false,
+      ).lendoNotificacoesUsuarioComum(idISFL_);
+      print(
+        'Notificações retornada pela leitura: '
+        '${notificacoes.length}',
+      );
+    } catch (e) {
+      print("Erro na notificação de vinculo");
+    }
+  }
+
+  DateTime conversaoDataIni(DateTime data_) {
+    int numeroDiaIniSemana = data_.weekday;
+    DateTime teste = data_;
+
+    if (numeroDiaIniSemana == 1) {
+      teste = teste.subtract(const Duration(days: 0));
+    } else if (numeroDiaIniSemana == 2) {
+      teste = teste.subtract(const Duration(days: 1));
+    } else if (numeroDiaIniSemana == 3) {
+      teste = teste.subtract(const Duration(days: 2));
+    } else if (numeroDiaIniSemana == 4) {
+      teste = teste.subtract(const Duration(days: 3));
+    } else if (numeroDiaIniSemana == 5) {
+      teste = teste.subtract(const Duration(days: 4));
+    } else if (numeroDiaIniSemana == 6) {
+      teste = teste.subtract(const Duration(days: 5));
+    } else if (numeroDiaIniSemana == 7) {
+      teste = teste.subtract(const Duration(days: 6));
+    }
+    return teste;
+  }
+
+  Future<void> verificacao() async {
+    final controler_isfl = context.read<InstituicaosflProvider>();
+    final controller_relatorioSemanal = context
+        .read<RelatorioSemanalProvider>();
+    final controller_relatorioSemanalSugestaoPrato = context
+        .read<RelatorioSemanalSugestaoPratoProvider>();
+    DateTime dataIniSemana = DateTime.now();
+    DateTime dataIni_ = conversaoDataIni(dataIniSemana);
+    controller_relatorioSemanal.inicioSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).format(dataIni_);
+    DateTime dataFin = dataIni_.add(const Duration(days: 6));
+    controller_relatorioSemanal.finalSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).format(dataFin);
+    controller_relatorioSemanalSugestaoPrato.inicioSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).format(dataIni_);
+    DateTime dataFinal = dataIni_.add(const Duration(days: 6));
+    controller_relatorioSemanalSugestaoPrato.finalSemana = DateFormat(
+      'dd/MM/yyyy',
+    ).format(dataFinal);
+
+    final Map<String, dynamic> verificaRelatorio =
+        await controller_relatorioSemanal.verificandoRelatorioSemanalISFL(
+          controler_isfl.idISFL.text,
+          controller_relatorioSemanal.inicioSemana as String,
+          controller_relatorioSemanal.finalSemana as String,
+        );
+
+    final Map<String, dynamic> verificaRelatorio_ =
+        await controller_relatorioSemanalSugestaoPrato
+            .verificandoRelatorioSemanalISFL(
+              controler_isfl.idISFL.text,
+              controller_relatorioSemanalSugestaoPrato.inicioSemana as String,
+              controller_relatorioSemanalSugestaoPrato.finalSemana as String,
+            );
+
+    final bool ver = verificaRelatorio["encontrado"];
+    final bool ver_ = verificaRelatorio_["encontrado"];
+    print("Valor encontrado: ${verificaRelatorio["encontrado"]}");
+    print("Tipo do valor: ${verificaRelatorio["encontrado"].runtimeType}");
+    print("Variável ver: $ver");
+    if (ver == false) {
+      await controller_relatorioSemanal.criar_relatorioSemanal(
+        null,
+        null,
+        int.parse(controler_isfl.idISFL.text),
+        controller_relatorioSemanal.inicioSemana as String,
+        controller_relatorioSemanal.finalSemana as String,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+      );
+    }
+    if (ver_ == false) {
+      await controller_relatorioSemanalSugestaoPrato.criar_relatorioSemanal(
+        null,
+        null,
+        int.parse(controler_isfl.idISFL.text),
+        controller_relatorioSemanalSugestaoPrato.inicioSemana as String,
+        controller_relatorioSemanalSugestaoPrato.finalSemana as String,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+      );
+    }
+  }
+
+  Future<void> carregandoNotificacoesISFL() async {
+    final idISFL = Provider.of<InstituicaosflProvider>(
+      context,
+      listen: false,
+    ).idISFL;
+
+    try {
+      final notificacoes = await Provider.of<NotificacaoProvider>(
+        context,
+        listen: false,
+      ).lendoNotificacoesISFL(int.parse(idISFL.text));
+      print(
+        'Notificações retornada pela leitura: '
+        '${notificacoes.length}',
+      );
+    } catch (e) {
+      print("Erro na notificação");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+    final controllerNotificacaoProdutos = context.read<NotificacaoProvider>();
+    final controllerISFL_ = context.read<InstituicaosflProvider>();
+
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(title: const Text('')),
       drawer: Drawer(
         child: ListView(
@@ -54,8 +200,13 @@ class _DrawerExampleState extends State<DrawerExample> {
               leading: const Icon(Icons.account_circle),
               title: const Text('Perfil'),
               onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => perfilUser()),
+                );
+
                 setState(() {
-                  selectedPage = 'Perfil';
+                  paginaAtual = 'Perfil';
                 });
               },
             ),
@@ -63,16 +214,13 @@ class _DrawerExampleState extends State<DrawerExample> {
               leading: const Icon(Icons.add_shopping_cart),
               title: const Text('Produtos'),
               onTap: () {
-                /*
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => Produtos(),
-                  ),
+                  MaterialPageRoute(builder: (context) => Produtos()),
                 );
-                */
+
                 setState(() {
-                  selectedPage = 'Produtos';
+                  paginaAtual = 'Produtos';
                 });
               },
             ),
@@ -80,29 +228,26 @@ class _DrawerExampleState extends State<DrawerExample> {
               leading: const Icon(Icons.medication_outlined),
               title: const Text('Medicamentos'),
               onTap: () {
-                /*
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => Produtos(),
-                  ),
+                  MaterialPageRoute(builder: (context) => Medicamentos()),
                 );
-                */
+
                 setState(() {
-                  selectedPage = 'Medicamentos';
+                  paginaAtual = 'Medicamentos';
                 });
               },
             ),
             ListTile(
-              leading: const Icon(Icons.volunteer_activism),
-              title: const Text('Doações'),
+              leading: const Icon(Icons.no_food),
+              title: const Text('Restrições'),
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => Doacoes()),
+                  MaterialPageRoute(builder: (context) => RestricaoISFL()),
                 );
                 setState(() {
-                  selectedPage = 'Doações';
+                  paginaAtual = 'Restrições';
                 });
               },
             ),
@@ -110,16 +255,14 @@ class _DrawerExampleState extends State<DrawerExample> {
               leading: const Icon(Icons.dashboard),
               title: const Text('Painel de Economia'),
               onTap: () {
-                /*
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => Produtos(),
+                    builder: (context) => relatorioMonitoramentoISFL(),
                   ),
                 );
-                */
                 setState(() {
-                  selectedPage = 'Painel de Economia';
+                  paginaAtual = 'Painel de Economia';
                 });
               },
             ),
@@ -127,33 +270,13 @@ class _DrawerExampleState extends State<DrawerExample> {
               leading: const Icon(Icons.help_center_outlined),
               title: const Text('Ajuda'),
               onTap: () {
-                /*
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => Produtos(),
-                  ),
+                  MaterialPageRoute(builder: (context) => Ajuda()),
                 );
-                */
+
                 setState(() {
-                  selectedPage = 'Ajuda';
-                });
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.info_outline),
-              title: const Text('Sobre'),
-              onTap: () {
-                /*
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Produtos(),
-                  ),
-                );
-                */
-                setState(() {
-                  selectedPage = 'Sobre';
+                  paginaAtual = 'Ajuda';
                 });
               },
             ),
@@ -161,13 +284,16 @@ class _DrawerExampleState extends State<DrawerExample> {
         ),
       ),
       bottomNavigationBar: NavigationBar(
-        onDestinationSelected: (int index) {
+        onDestinationSelected: (int index) async {
           setState(() {
-            currentPageIndex = index;
+            telaAtual = index;
           });
+          if (index == 2) {
+            await carregandoNotificacoesISFL();
+          }
         },
-        indicatorColor: Colors.deepOrange[100],
-        selectedIndex: currentPageIndex,
+        indicatorColor: Colors.red[200],
+        selectedIndex: telaAtual,
         destinations: const <Widget>[
           NavigationDestination(
             selectedIcon: Icon(Icons.home),
@@ -175,214 +301,478 @@ class _DrawerExampleState extends State<DrawerExample> {
             label: 'Início',
           ),
           NavigationDestination(
-            icon: Icon(Icons.document_scanner_outlined),
-            label: 'Dispensa',
+            icon: Icon(Icons.volunteer_activism),
+            label: 'Doações',
           ),
-          NavigationDestination(icon: Icon(Icons.person), label: 'Perfil'),
+          NavigationDestination(
+            icon: Icon(Icons.notifications_sharp),
+            label: 'Notificações',
+          ),
         ],
       ),
 
       body: <Widget>[
-        // Página Inicial
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: GridView.count(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            children: [
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-                onPressed: () {
-                  /*
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Produtos(),
-                  ),
-                );
-                */
-                },
-                //child: const Text('Produtos'),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset('assets/images/qr-code.png', height: 60),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Incluir Produtos',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ],
-                ),
-              ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-                onPressed: () {
-                  /*
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Produtos(),
-                  ),
-                );
-                */
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset('assets/images/pills.png', height: 50),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Incluir Medicamentos',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ],
-                ),
-
-                //child: const Text('Adicionar Medicamentos'),
-              ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-                onPressed: () {
-                  /*
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Produtos(),
-                  ),
-                );
-                */
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      'assets/images/garfo-e-faca-de-prato.png',
-                      height: 60,
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Prato do Dia',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ],
-                ),
-                //child: const Text('Prato do Dia'),
-              ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => Doacoes()),
-                  );
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      'assets/images/doacao-de-alimentos.png',
-                      height: 60,
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Doações',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ],
-                ),
-                //child: const Text('Doações'),
-              ),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-                onPressed: () {
-                  /*
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Produtos(),
-                  ),
-                );
-                */
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset('assets/images/painel.png', height: 60),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'Painel de Economia',
-                      style: TextStyle(color: Colors.black),
-                    ),
-                  ],
-                ),
-                //child: const Text('Painel de economia'),
-              ),
-            ],
-          ),
-        ),
-
-        // Página Dispensa
-        ListTile(
-          //leading: const Icon(Icons.account_circle),
-          title: const Text('Produtos'),
-          onTap: () {
-            /*
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => Produtos(),
-                  ),
-                );
-                */
-          },
-        ),
-
-        //pagina de perfil
-        const Padding(
-          padding: EdgeInsets.all(8.0),
+        Container(
+          color: Colors.white,
+          padding: const EdgeInsets.all(12),
           child: Column(
-            children: <Widget>[
+            children: [
               Card(
-                child: ListTile(
-                  leading: Icon(Icons.notifications_sharp),
-                  title: Text('Notificação 1'),
-                  subtitle: Text('This is a notification'),
+                color: Colors.red[100],
+                margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+                child: Column(
+                  mainAxisSize: .min,
+                  children: <Widget>[
+                    ListTile(
+                      leading: Icon(Icons.person),
+                      title: Text('Responsável logado'),
+                      subtitle: Text(
+                        '${controllerISFL_.nomeResponsavel.text} - ${controllerISFL_.nomeISFL.text}',
+                      ),
+                    ),
+                  ],
                 ),
               ),
+              Divider(),
               Card(
-                child: ListTile(
-                  leading: Icon(Icons.notifications_sharp),
-                  title: Text('Notificação 2'),
-                  subtitle: Text('This is a notification'),
+                color: Colors.white,
+                margin: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+                child: Column(
+                  mainAxisSize: .min,
+                  children: <Widget>[
+                    const ListTile(
+                      leading: Icon(Icons.kitchen),
+                      title: Text('Atenção a sua dispensa'),
+                      subtitle: Text(
+                        'Você pode ter produtos com validade próxima',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Divider(),
+              SizedBox(height: 7),
+
+              Expanded(
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
+                  children: [
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+
+                        minimumSize: const Size(120, 100),
+                        maximumSize: const Size(120, 100),
+
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                          side: const BorderSide(
+                            color: Color(0xFF000000),
+                            width: 1,
+                          ),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => Produtos()),
+                        );
+                      },
+
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ClipOval(
+                            child: Image.asset(
+                              'assets/images/qr-code_.png',
+                              width: 56,
+                              height: 56,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+
+                          SizedBox(height: 4),
+                          Text(
+                            'Incluir Produtos',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Color(0xFFA63232),
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+
+                        minimumSize: const Size(120, 100),
+                        maximumSize: const Size(120, 100),
+
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                          side: const BorderSide(
+                            color: Color(0xFF000000),
+                            width: 1,
+                          ),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => Medicamentos(),
+                          ),
+                        );
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ClipOval(
+                            child: Image.asset(
+                              'assets/images/vitamin.png',
+                              width: 56,
+                              height: 56,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Incluir Medicamentos',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Color(0xFFA63232),
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+
+                        minimumSize: const Size(120, 100),
+                        maximumSize: const Size(120, 100),
+
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                          side: const BorderSide(
+                            color: Color(0xFF000000),
+                            width: 1,
+                          ),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => pratoDia()),
+                        );
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ClipOval(
+                            child: Image.asset(
+                              'assets/images/dinner.png',
+                              width: 56,
+                              height: 56,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Prato do Dia',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Color(0xFFA63232),
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.black,
+
+                        minimumSize: const Size(120, 100),
+                        maximumSize: const Size(120, 100),
+
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                          side: const BorderSide(
+                            color: Color(0xFF000000),
+                            width: 1,
+                          ),
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => relatorioMonitoramentoISFL(),
+                          ),
+                        );
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          ClipOval(
+                            child: Image.asset(
+                              'assets/images/business.png',
+                              width: 56,
+                              height: 56,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Painel de Economia',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Color(0xFFA63232),
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
           ),
         ),
+        Container(
+          padding: EdgeInsets.all(24),
+          child: Column(
+            children: [
+              SizedBox(height: 15),
 
-      ][currentPageIndex],
+              Text(
+                "Sugestões para você                                            ",
+                textAlign: TextAlign.left,
+                style: TextStyle(fontSize: 18),
+              ),
+
+              SizedBox(height: 24),
+
+              SizedBox(
+                width: 370,
+                height: 75,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => DoacaoFarmacia()),
+                    );
+                  },
+                  icon: const Icon(Icons.medication_outlined),
+                  label: Text("Farmácia - Farma Lar"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Colors.black,
+                    alignment: Alignment.center,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: const BorderSide(
+                        color: Color(0xFF000000),
+                        width: 0.2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 13),
+              SizedBox(
+                width: 370,
+                height: 75,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => DoacaoPrefeitura(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.account_balance),
+                  label: Text("Prefeitura - Município"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Colors.black,
+                    alignment: Alignment.center,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: const BorderSide(
+                        color: Color(0xFF000000),
+                        width: 0.2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 16),
+              SizedBox(
+                width: 370,
+                height: 75,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => DoacaoMercado()),
+                    );
+                  },
+                  icon: const Icon(Icons.shopping_cart),
+                  label: Text("Mercado - Savegnago"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Colors.black,
+                    alignment: Alignment.center,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: const BorderSide(
+                        color: Color(0xFF000000),
+                        width: 0.2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 13),
+              SizedBox(
+                width: 370,
+                height: 75,
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => DoacaoHortacomunitaria(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.eco),
+                  label: Text("Horta - Comunitária do município"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Colors.black,
+                    alignment: Alignment.center,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      side: const BorderSide(
+                        color: Color(0xFF000000),
+                        width: 0.2,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(height: 60),
+              Divider(indent: 100, endIndent: 100, thickness: 1),
+
+              SizedBox(
+                width: 290,
+                height: 58,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => Pedidosdoacoes()),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.redAccent[400],
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    "Acessar solicitações feitas",
+                    style: TextStyle(fontSize: 15),
+                  ),
+                ),
+              ),
+              SizedBox(height: 15),
+            ],
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView.builder(
+                  itemCount: controllerNotificacaoProdutos.notificacoes.length,
+                  itemBuilder: (context, index) {
+                    final notificacao =
+                        controllerNotificacaoProdutos.notificacoes[index];
+                    print('Mensagem da notificação: "${notificacao.Mensagem}"');
+                    bool value = false;
+
+                    return Card(
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 5,
+                      ),
+
+                      child: ListTile(
+                        title: Text("Notificação"),
+                        subtitle: Text(
+                          notificacao.Mensagem,
+                          style: TextStyle(fontSize: 12),
+                        ),
+
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.check),
+                              iconSize: 20,
+                              onPressed: () async {},
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.close),
+                              iconSize: 20,
+                              onPressed: () {
+                                controllerNotificacaoProdutos
+                                    .excluirNotificacao(
+                                      notificacao.idNotificacao,
+                                    );
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text(
+                                      'Notificação excluída com sucesso!',
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ][telaAtual],
     );
   }
 }

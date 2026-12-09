@@ -31,19 +31,19 @@ Base_UsuarioFamiliar = declarative_base()
 #base de ISFL
 Base_UsuarioISFL = declarative_base()
 
+#base de ICFL
 Base_UsuarioICFL = declarative_base()
 
 Base_VinculoUsuarioFamiliarIdoso = declarative_base()
 
 
-#model (tabela) de Usuario Comum (Pessoa 60+)
 class Usuario(Base_UsuarioIdoso):
     __tablename__ = "usuario"
 
     idUsuario = Column("usuarioid", Integer, primary_key=True)
     nomeUsuario = Column("nomeusuario", String)
     dataNascimentoUsuario = Column("datanascimentousuario", String)
-    cpfUsuario = Column("cpfusuario", String) #Column("cpfusuario",BigInteger, primary_key=True)
+    cpfUsuario = Column("cpfusuario", String)
     tipoUsuario = Column("tipousuario", String)
     emailUsuario = Column("emailusuario", String)
     emailFamiliar = Column("emailfamiliar", String)
@@ -69,14 +69,13 @@ class loginUsuarioComumSchema(BaseModel):
     emailUsuario: str
     senha: str
     
-#model (tabela) de Usuario Familiar (Responsavel)
 class Usuariofamiliar(Base_UsuarioFamiliar):
     __tablename__ = "usuario_familiar"
 
     idUsuario = Column("idusuariofamiliar", Integer, primary_key=True)
     nome = Column("nome", String)
     dataNascimento = Column("datanascimento", String)
-    cpf = Column("cpf", String) #Column("cpfusuario",BigInteger, primary_key=True)
+    cpf = Column("cpf", String)
     tipoUsuario = Column("tipousuario", String)
     emailFamiliar = Column("emailfamiliar", String)
     senha = Column("senha", String)
@@ -126,15 +125,13 @@ class atualizandocampoUsuarioFamiliarSchema(BaseModel):
 class buscaCPFUsuarioComumSchema(BaseModel):
     cpfUsuario: str
 
-
-#model (tabela) de ISFL
 class InstituicaoSFL(Base_UsuarioISFL):
     __tablename__ = "isfl"
 
     idISFL = Column("idisfl", Integer, primary_key=True)
     nomeISFL = Column("nomeisfl", String)
     nomeResponsavel = Column("nomeresponsavel", String)
-    cnpj = Column("cnpj", String) #Column("cpfusuario",BigInteger, primary_key=True)
+    cnpj = Column("cnpj", String)
     tipoUsuario = Column("tipousuario", String)
     emailISFL = Column("emailisfl", String)
     senha = Column("senha", String)
@@ -169,9 +166,8 @@ class VinculoUsuarioFamiliarIdoso(Base_VinculoUsuarioFamiliarIdoso):
     idVinculoFamiliar = Column("idvinculofamiliar", Integer, primary_key=True)
     idUsuarioFamiliar = Column("idusuariofamiliar", Integer)
     idUsuarioIdoso = Column("idusuarioidoso", Integer)
-    status = Column("status", String) #Column("cpfusuario",BigInteger, primary_key=True)
+    status = Column("status", String)
     
-#schema (tabela) de Usuario Comum (Pessoa 60+)
 class vinculo_usuarioFamiliar_usuarioIdosoSchema(BaseModel):
     idUsuarioFamiliar: Optional[int] = None
     idUsuarioIdoso: Optional[int] = None
@@ -184,10 +180,8 @@ class InstituicaoCFL(Base_UsuarioICFL):
     idICFL = Column("idicfl", Integer, primary_key=True)
     nomeICFL = Column("nomeicfl", String)
     telefoneICFL = Column("telefoneicfl", String)
-    emailICFL = Column("emailicfl", String) #Column("cpfusuario",BigInteger, primary_key=True)
+    emailICFL = Column("emailicfl", String)
     
-
-
 #schema de ISFL
 class InstituicaoCFLSchema(BaseModel):
     nomeICFL: str
@@ -210,14 +204,11 @@ def get_db():
     finally:
         db.close()
 
-
-#metodo de criação de usuario comum
 @rotaUsuarios.post("/usuarios")
 def criar_usuario(usuario: UsuarioSchema, db: Session = Depends(get_db)):
     db = SessionLocal()
 
     novo_usuario = Usuario(
-        #idUsuario = 9, #campo de autoincremento no banco de dados
         nomeUsuario= usuario.nomeUsuario,
         dataNascimentoUsuario=usuario.dataNascimentoUsuario,
         cpfUsuario= usuario.cpfUsuario,
@@ -402,7 +393,6 @@ def criarISFL(usuario: InstituicaoSFLSchema, db: Session = Depends(get_db)):
     db = SessionLocal()
 
     nova_instituicao = InstituicaoSFL(
-        #idUsuario = 9,
         nomeISFl= usuario.nomeISFL,
         nomeResponsavel=usuario.nomeResponsavel,
         cnpj= usuario.cnpj,
@@ -487,7 +477,6 @@ def criar_vinculo(vinculo: vinculo_usuarioFamiliar_usuarioIdosoSchema, db: Sessi
 def loginUserComum(usuario: loginUsuarioComumSchema, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Usuario)
         resultado = consulta.filter(Usuario.emailUsuario == usuario.emailUsuario, Usuario.senha == usuario.senha).first()
         
@@ -512,7 +501,6 @@ def loginUserComum(usuario: loginUsuarioComumSchema, db: Session = Depends(get_d
 def loginUserResponsavel(usuarioResponsavel: loginUsuarioFamiliarSchema, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Usuariofamiliar)
         resultado = consulta.filter(Usuariofamiliar.emailFamiliar == usuarioResponsavel.emailFamiliar, Usuariofamiliar.senha == usuarioResponsavel.senha).first()
         
@@ -529,7 +517,6 @@ def loginUserResponsavel(usuarioResponsavel: loginUsuarioFamiliarSchema, db: Ses
 def lendoDados(usuarioResponsavel: lendoDadosSchema, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Usuariofamiliar)
         resultado = consulta.filter(Usuariofamiliar.emailFamiliar == usuarioResponsavel.emailFamiliar).first()
         
@@ -546,7 +533,6 @@ def lendoDados(usuarioResponsavel: lendoDadosSchema, db: Session = Depends(get_d
 def loginUserISFL(usuarioISFL: loginISFLSchema, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(InstituicaoSFL)
         resultado = consulta.filter(InstituicaoSFL.emailISFL == usuarioISFL.emailISFL, InstituicaoSFL.senha == usuarioISFL.senha).first()
         
@@ -617,7 +603,6 @@ def lendoDadosNomeICFL(idICFL_fk: int, db: Session = Depends(get_db)):
 def atualizando_informacoesUserComum(idusuario:  int, dados_novos: atualizaUsuarioComumSchema, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Usuario)
         usuario = consulta.filter(Usuario.idUsuario == idusuario).first()
         
@@ -638,7 +623,6 @@ def atualizando_informacoesUserComum(idusuario:  int, dados_novos: atualizaUsuar
 def atualizando_informacoesUserFamiliar(idusuario:  int, dados_novos: atualizaUsuarioFamiliarSchema, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Usuariofamiliar)
         usuario = consulta.filter(Usuariofamiliar.idUsuario == idusuario).first()
         
@@ -658,7 +642,6 @@ def atualizando_informacoesUserFamiliar(idusuario:  int, dados_novos: atualizaUs
 def atualizando_campoFK(dados_novos: atualizandocampoUsuarioFamiliarSchema, idusuarioFm:  int, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(Usuariofamiliar)
         usuario = consulta.filter(Usuariofamiliar.idUsuario == idusuarioFm).first()
         
@@ -678,7 +661,6 @@ def atualizando_campoFK(dados_novos: atualizandocampoUsuarioFamiliarSchema, idus
 def atualizandoISFL(idISFL:  int, dados_novos: atualizaISFLSchema, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(InstituicaoSFL)
         isfl = consulta.filter(InstituicaoSFL.idISFL == idISFL).first()
         
@@ -699,8 +681,7 @@ def atualizandoISFL(idISFL:  int, dados_novos: atualizaISFLSchema, db: Session =
 @rotaUsuarios.post("/verificaCPF")
 def buscaCPF(cpf: buscaCPFUsuarioComumSchema, db: Session = Depends(get_db)):
 
-    try: 
-        #consultando a tabela de Usuario no banco
+    try:
         consulta = db.query(Usuario)
         resultado = consulta.filter(Usuario.cpfUsuario == cpf.cpfUsuario).first()
         

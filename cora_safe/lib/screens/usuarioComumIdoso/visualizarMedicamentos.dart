@@ -18,20 +18,17 @@ class _visualizarMedicamentosState extends State<visualizarMedicamentos> {
   void initState() {
     super.initState();
 
-    //variaveis
     final idUsuario = Provider.of<Usuarioprovider>(
       context,
       listen: false,
     ).idUsuario.text;
 
-    //chamada das funções e incluindo os parametros
     Provider.of<MedicamentoProvider>(
       context,
       listen: false,
     ).lendoItens(idUsuario);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      //variaveis
       final idUsuario = Provider.of<Usuarioprovider>(
         context,
         listen: false,
@@ -63,9 +60,10 @@ class _visualizarMedicamentosState extends State<visualizarMedicamentos> {
         verifica = await (controllerNotificacaoProvider
             .verificaNotificacaoMedicamento(medicamento.idMedicamento!));
 
-        if (verifica == false && medicamento.horarioMedicamentoIntervalo!=null) {
+        if (verifica == false &&
+            medicamento.horarioMedicamentoIntervalo != null) {
           await controllerNotificacaoProvider.criarNotificacao(
-          idUsuario,
+            idUsuario,
             null,
             null,
             null,
@@ -174,7 +172,6 @@ class _visualizarMedicamentosState extends State<visualizarMedicamentos> {
                                       locale: const Locale('pt', 'BR'),
                                     ));
                                     if (data != null) {
-                                      //formatando a data escolhida
                                       dataValidadeMedicamento.text =
                                           "${data.day.toString().padLeft(2, '0')}/"
                                           "${data.month.toString().padLeft(2, '0')}/"
@@ -194,18 +191,26 @@ class _visualizarMedicamentosState extends State<visualizarMedicamentos> {
                                       dataValidadeMedicamento.text,
                                       intervaloMed.text,
                                     );
-                                    mensagem = "${nomeMedicamentoNovo.text} - Consumir no intervalo de: ${intervaloMed.text}h";
-                                    verifica = await (controllerNotificacaoProvider
-                                        .verificaNotificacaoMedicamento(medicamento.idMedicamento!));
+                                    mensagem =
+                                        "${nomeMedicamentoNovo.text} - Consumir no intervalo de: ${intervaloMed.text}h";
+                                    verifica =
+                                        await (controllerNotificacaoProvider
+                                            .verificaNotificacaoMedicamento(
+                                              medicamento.idMedicamento!,
+                                            ));
                                     if (verifica == true) {
-                                      String? idNot = await controllerNotificacaoProvider.retornoIdNotificacaoProduto(medicamento.idMedicamento);
+                                      String? idNot =
+                                          await controllerNotificacaoProvider
+                                              .retornoIdNotificacaoProduto(
+                                                medicamento.idMedicamento,
+                                              );
 
                                       if (idNot != null) {
                                         await controllerNotificacaoProvider
                                             .atualizaNotificacao(
-                                          int.parse(idNot),
-                                          mensagem,
-                                        );
+                                              int.parse(idNot),
+                                              mensagem,
+                                            );
                                       } else {
                                         print(
                                           "ID da notificação não encontrado para o produto",
@@ -248,7 +253,6 @@ class _visualizarMedicamentosState extends State<visualizarMedicamentos> {
                       icon: const Icon(Icons.delete),
                       iconSize: 20,
                       onPressed: () {
-                        //função de excluir
                         controller.excluirMedicamento(
                           int.parse(medicamento.idMedicamento),
                         );

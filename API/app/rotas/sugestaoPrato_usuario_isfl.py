@@ -11,7 +11,6 @@ from fastapi import APIRouter, Depends, HTTPException
 
 #configuração da rota
 rotasugestao_prato_usuario_isfl = APIRouter()
-#SessionLocal = sessionmaker(bind=engine)
 
 DATABASE_URL = ""
 
@@ -21,11 +20,9 @@ engine = create_engine(DATABASE_URL)
 #sessão
 SessionLocal = sessionmaker(bind=engine)
 
-#base de Usuario comum
 Base_SugestaoPratoUsuario = declarative_base()
 Base_SugestaoPratoISFL = declarative_base()
 
-#model (tabela) de Usuario Comum (Pessoa 60+)
 class SugestaoPratoUsuario(Base_SugestaoPratoUsuario):
     __tablename__ = "sugestao_prato_usuario"
 
@@ -44,7 +41,6 @@ class SugestaoPratoISFL(Base_SugestaoPratoISFL):
     status = Column("status", String)
     datacriacao = Column("datacriacao", Date)
 
-#schema (tabela) de Usuario Comum (Pessoa 60+)
 class SugestaoPratoUsuarioSchema(BaseModel):
     idPrato: int
     idUsuario_fk: int
@@ -64,7 +60,6 @@ class SugestaoPratoISFLLeituraSchema(BaseModel):
     idISFL_fk: int
     
     
-#cria tabela de Usuario no banco (se não existir)
 Base_SugestaoPratoUsuario.metadata.create_all(bind=engine)
 
 
@@ -112,12 +107,10 @@ def criar_sugestao_prato_isfl(sugestao: SugestaoPratoISFLSchema, db: Session = D
         "idsugestaopratousuario": aceitacaoSugestao.idsugestaopratousuario
     }
      
-#metodo de criação de usuario comum
 @rotasugestao_prato_usuario_isfl.post("/sugestao_pratoAceitas")
 def lendoItens(sugestao_prato: SugestaoPratoUsuarioLeituraSchema, db: Session = Depends(get_db)):
 
     try: 
-        #consultando a tabela de Usuario no banco
         consulta = db.query(SugestaoPratoUsuario)
         
         resultado = consulta.filter(SugestaoPratoUsuario.idusuario_fk == sugestao_prato.idUsuario_fk).all()
@@ -138,12 +131,10 @@ def lendoItens(sugestao_prato: SugestaoPratoUsuarioLeituraSchema, db: Session = 
     except HTTPException:
         print('Erro ao realizar a busca de itens')
         
-#metodo de criação de usuario comum
 @rotasugestao_prato_usuario_isfl.post("/sugestao_pratoAceitas_isfl")
 def lendoItensIsfl(sugestao_prato: SugestaoPratoISFLLeituraSchema, db: Session = Depends(get_db)):
 
-    try: 
-        #consultando a tabela de Usuario no banco
+    try:
         consulta = db.query(SugestaoPratoISFL)
         
         resultado = consulta.filter(SugestaoPratoISFL.idISFL_fk == sugestao_prato.idISFL_fk).all()

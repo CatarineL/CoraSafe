@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:cora_safe/classes/UsuarioProvider.dart';
-
-import '../../classes/MedicamentoProvider.dart';
 import '../../classes/Notificacao.dart';
 
 class visualizacaoDispensaUserComum extends StatefulWidget {
@@ -22,7 +20,6 @@ class _visualizacaoDispensaUserComumState
   void initState() {
     super.initState();
 
-    //variaveis
     final idUsuario = Provider.of<Usuarioprovider>(
       context,
       listen: false,
@@ -30,13 +27,11 @@ class _visualizacaoDispensaUserComumState
 
     Provider.of<Produtoprovider>(context, listen: false).lendoItens(idUsuario);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      //variaveis
       final idUsuario = Provider.of<Usuarioprovider>(
         context,
         listen: false,
       ).idUsuario.text;
 
-      //chamada das funções e incluindo os parametros
       int diferencaDiasNotificacao = 0;
       var mensagem = "";
       DateTime agora = DateTime.now();
@@ -55,10 +50,10 @@ class _visualizacaoDispensaUserComumState
           var data = DateFormat('dd/MM/yyyy').parse(validade!);
           diferencaDiasNotificacao = data.difference(DateTime.now()).inDays;
           bool verifica;
-          //preenchendo as listas
+
           if (diferencaDiasNotificacao == 0 || diferencaDiasNotificacao == 1) {
             mensagem =
-            "${produto.nomeProduto} - Válido até ${produto.validadeProduto}";
+                "${produto.nomeProduto} - Válido até ${produto.validadeProduto}";
             controllerNotificacao.idUsuario_fk = idUsuario;
             controllerNotificacao.idProduto_fk = produto.idProduto;
             controllerNotificacao.Mensagem = mensagem;
@@ -73,28 +68,27 @@ class _visualizacaoDispensaUserComumState
             print('Notificação já existe: $verifica');
             print('idUsuario já existe: $idUsuario');
 
-            if (verifica == false && produto.validadeProduto!=null) {
+            if (verifica == false && produto.validadeProduto != null) {
               print('Criando notificação para ${produto.nomeProduto}');
               print(
                 'ID enviado na notificação: '
-                    '"${controllerNotificacao.idUsuario_fk}"',
+                '"${controllerNotificacao.idUsuario_fk}"',
               );
               await controllerNotificacaoProvider.criarNotificacao(
-                  controllerNotificacao.idUsuario_fk!,
-                  null,
-                  null,
-                  controllerNotificacao.idProduto_fk!,
-                  controllerNotificacao.Mensagem,
-                  controllerNotificacao.Status,
-                  controllerNotificacao.dataCriacao!,
-                  null
+                controllerNotificacao.idUsuario_fk!,
+                null,
+                null,
+                controllerNotificacao.idProduto_fk!,
+                controllerNotificacao.Mensagem,
+                controllerNotificacao.Status,
+                controllerNotificacao.dataCriacao!,
+                null,
               );
-
             }
           } else if (diferencaDiasNotificacao > 1 &&
               diferencaDiasNotificacao <= 3) {
             mensagem =
-            "${produto.nomeProduto} - Válido até ${produto.validadeProduto}";
+                "${produto.nomeProduto} - Válido até ${produto.validadeProduto}";
             controllerNotificacao.idUsuario_fk = idUsuario;
             controllerNotificacao.idProduto_fk = produto.idProduto;
             controllerNotificacao.Mensagem = mensagem;
@@ -109,29 +103,27 @@ class _visualizacaoDispensaUserComumState
             print('Notificação já existe: $verifica');
             print('idUsuario já existe: $idUsuario');
 
-            if (verifica == false && produto.validadeProduto!=null) {
+            if (verifica == false && produto.validadeProduto != null) {
               print('Criando notificação para ${produto.nomeProduto}');
               print(
                 'ID enviado na notificação: '
-                    '"${controllerNotificacao.idUsuario_fk}"',
+                '"${controllerNotificacao.idUsuario_fk}"',
               );
               await controllerNotificacaoProvider.criarNotificacao(
-                  controllerNotificacao.idUsuario_fk!,
-                  null,
-                  null,
-                  controllerNotificacao.idProduto_fk!,
-                  controllerNotificacao.Mensagem,
-                  controllerNotificacao.Status,
-                  controllerNotificacao.dataCriacao!,
-                  null
+                controllerNotificacao.idUsuario_fk!,
+                null,
+                null,
+                controllerNotificacao.idProduto_fk!,
+                controllerNotificacao.Mensagem,
+                controllerNotificacao.Status,
+                controllerNotificacao.dataCriacao!,
+                null,
               );
-
             }
           }
         }
       }
     });
-
   }
 
   @override
@@ -167,7 +159,7 @@ class _visualizacaoDispensaUserComumState
                     String dataAtual = hoje.toIso8601String();
                     setState(() {
                       produto.statusProduto = novoValor ?? false;
-                      //metodo de atualizar status
+
                       controllerProduto.editarProduto(
                         produto.idProduto,
                         produto.nomeProduto,
@@ -177,7 +169,7 @@ class _visualizacaoDispensaUserComumState
                       );
                     });
                   },
-                  //shape: const CircleBorder(),
+
                   activeColor: Colors.black,
                   checkColor: Colors.white,
                 ),
@@ -193,7 +185,6 @@ class _visualizacaoDispensaUserComumState
 
                   children: [
                     IconButton(
-                      //btn de edição
                       icon: const Icon(Icons.edit),
                       iconSize: 20,
                       onPressed: () async {
@@ -234,7 +225,6 @@ class _visualizacaoDispensaUserComumState
                                       locale: const Locale('pt', 'BR'),
                                     ));
                                     if (data != null) {
-                                      //formatando a data escolhida
                                       dataValidade.text =
                                           "${data.day.toString().padLeft(2, '0')}/"
                                           "${data.month.toString().padLeft(2, '0')}/"
@@ -319,7 +309,6 @@ class _visualizacaoDispensaUserComumState
                       icon: const Icon(Icons.delete),
                       iconSize: 20,
                       onPressed: () {
-                        //função de excluir
                         controllerProduto.excluirProduto(produto.idProduto);
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(

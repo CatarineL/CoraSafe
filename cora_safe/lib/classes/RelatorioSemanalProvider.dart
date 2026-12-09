@@ -116,24 +116,20 @@ class RelatorioSemanalProvider extends ChangeNotifier {
       final dados = jsonDecode(response.body);
       print("Resposta da verificação: ${response.body}");
       print("Dados decodificados: $dados");
-     return{
-       "encontrado": dados["encontrado"] == true,
-       "idSemana": dados["idSemana"],
-     };
-
-    } else {
-      return{
-        "encontrado": false,
-        "idSemana": null,
+      return {
+        "encontrado": dados["encontrado"] == true,
+        "idSemana": dados["idSemana"],
       };
+    } else {
+      return {"encontrado": false, "idSemana": null};
     }
   }
 
   Future<Map<String, dynamic>> verificandoRelatorioSemanalISFL(
-      String idISFL,
-      String dataIni,
-      String dataFin,
-      ) async {
+    String idISFL,
+    String dataIni,
+    String dataFin,
+  ) async {
     final url = Uri.parse(
       'http://192.168.0.3:8000/verifica_relatorioSemanalISFL',
     );
@@ -151,16 +147,12 @@ class RelatorioSemanalProvider extends ChangeNotifier {
       final dados = jsonDecode(response.body);
       print("Resposta da verificação: ${response.body}");
       print("Dados decodificados: $dados");
-      return{
+      return {
         "encontrado": dados["encontrado"] == true,
         "idSemana": dados["idSemana"],
       };
-
     } else {
-      return{
-        "encontrado": false,
-        "idSemana": null,
-      };
+      return {"encontrado": false, "idSemana": null};
     }
   }
 
@@ -205,18 +197,18 @@ class RelatorioSemanalProvider extends ChangeNotifier {
   }
 
   Future<void> editandoConsumoSemanaISFL(
-      int idSem,
-      String idISFL,
-      String dataIni,
-      dataFin,
-      int? seg,
-      ter,
-      qua,
-      qui,
-      sex,
-      sab,
-      dom,
-      ) async {
+    int idSem,
+    String idISFL,
+    String dataIni,
+    dataFin,
+    int? seg,
+    ter,
+    qua,
+    qui,
+    sex,
+    sab,
+    dom,
+  ) async {
     final url = Uri.parse(
       'http://192.168.0.3:8000/editando_relatorioSemanalISFL/$idSem',
     );
@@ -243,20 +235,13 @@ class RelatorioSemanalProvider extends ChangeNotifier {
     }
   }
 
-  //lendo campos de consumo
-  Future<void> lendoConsumoDiario(
-    int idSem
-  ) async {
-    final url = Uri.parse(
-      'http://192.168.0.3:8000/lendo_ConsumoDiario/$idSem',
-    );
+  Future<void> lendoConsumoDiario(int idSem) async {
+    final url = Uri.parse('http://192.168.0.3:8000/lendo_ConsumoDiario/$idSem');
     Map<String, dynamic> saidaDados = {};
     final response = await http.post(
       url,
       headers: {"Content-Type": "application/json"},
-      body: jsonEncode({
-        "idSemana": idSem
-      }),
+      body: jsonEncode({"idSemana": idSem}),
     );
     if (response.statusCode == 200 || response.statusCode == 201) {
       print('JSON recebido: $saidaDados');
@@ -281,6 +266,4 @@ class RelatorioSemanalProvider extends ChangeNotifier {
       print("Erro ao ler dados do relatório semanal");
     }
   }
-
-
 }

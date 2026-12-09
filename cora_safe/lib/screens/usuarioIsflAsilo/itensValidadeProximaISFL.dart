@@ -20,7 +20,6 @@ class _itensValidadeProximaISFLState extends State<itensValidadeProximaISFL> {
   @override
   void initState() {
     super.initState();
-
   }
 
   @override
@@ -39,7 +38,6 @@ class _itensValidadeProximaISFLState extends State<itensValidadeProximaISFL> {
         var data = DateFormat('dd/MM/yyyy').parse(validade!);
         diferencaDias = data.difference(DateTime.now()).inDays;
 
-        //preenchendo as listas
         if (diferencaDias == 0 || diferencaDias == 1) {
           produtosDia1.add(produto);
         } else if (diferencaDias > 1 && diferencaDias <= 3) {
@@ -48,7 +46,6 @@ class _itensValidadeProximaISFLState extends State<itensValidadeProximaISFL> {
       }
     }
     if (filtroBotoes == 0) {
-      //todos os produtos
       listaExibicao = produtosDia1 + produtosDias3;
     } else if (filtroBotoes == 1) {
       listaExibicao = produtosDia1;
@@ -132,7 +129,6 @@ class _itensValidadeProximaISFLState extends State<itensValidadeProximaISFL> {
 
             Divider(),
             Expanded(
-              //height: 300,
               child: Scrollbar(
                 child: ListView.builder(
                   itemCount: listaExibicao.length,

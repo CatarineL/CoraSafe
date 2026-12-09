@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../botoes.dart';
 
-
 class RestricaoISFL extends StatelessWidget {
   RestricaoISFL({super.key});
 
@@ -16,7 +15,6 @@ class RestricaoISFL extends StatelessWidget {
       body: Container(
         padding: const EdgeInsets.all(24),
         child: Column(
-          //crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisSize: MainAxisSize.max,
           children: [
             Padding(
@@ -43,18 +41,14 @@ class RestricaoISFL extends StatelessWidget {
             ),
 
             Spacer(),
-            //continuar
+
             Padding(
               padding: const EdgeInsets.only(bottom: 20),
               child: SizedBox(
                 width: double.infinity,
                 height: 55,
                 child: ElevatedButton(
-                  onPressed: () {
-                    //caso o usuario tenha uma ou mais restrições
-
-
-                  },
+                  onPressed: () {},
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.redAccent[400],
                     foregroundColor: Colors.white,

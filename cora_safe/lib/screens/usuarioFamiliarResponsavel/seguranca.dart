@@ -1,8 +1,8 @@
-import 'package:cora_safe/screens/usuarioComumIdoso/alterarsenha.dart' show alterarSenha;
-import 'package:cora_safe/screens/usuarioComumIdoso/excluirconta.dart';
-import 'package:cora_safe/screens/usuarioComumIdoso/politicaprivacidade.dart' show politicaPrivacidade;
+import 'package:cora_safe/screens/usuarioComumIdoso/alterarsenha.dart'
+    show alterarSenha;
+import 'package:cora_safe/screens/usuarioComumIdoso/politicaprivacidade.dart'
+    show politicaPrivacidade;
 import 'package:flutter/material.dart';
-
 
 class segurancaFamiliar extends StatelessWidget {
   segurancaFamiliar({super.key});
@@ -11,8 +11,10 @@ class segurancaFamiliar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Segurança",
-            style: TextStyle(color: Colors.white, fontSize: 18)),
+        title: Text(
+          "Segurança",
+          style: TextStyle(color: Colors.white, fontSize: 18),
+        ),
         backgroundColor: Colors.redAccent[400],
         iconTheme: IconThemeData(color: Colors.white),
       ),
@@ -20,34 +22,18 @@ class segurancaFamiliar extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-            // Padding(
-            //   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
-            //   child: TextFormField(
-            //     decoration: const InputDecoration(
-            //       border: UnderlineInputBorder(),
-            //       labelText: 'Nome completo:',
-            //     ),
-            //   ),
-            // ),
-
-            //pagina de alterar senha
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text('Alterar senha'),
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => alterarSenha(),
-                  ),
+                  MaterialPageRoute(builder: (context) => alterarSenha()),
                 );
-
               },
             ),
             Divider(),
-            //Política de Privacidade
+
             ListTile(
-              //leading: const Icon(Icons.account_circle),
               title: const Text('Política de Privacidade'),
               onTap: () {
                 Navigator.push(
@@ -56,24 +42,11 @@ class segurancaFamiliar extends StatelessWidget {
                     builder: (context) => politicaPrivacidade(),
                   ),
                 );
-
               },
             ),
             Divider(),
-            //Excluir conta
-            ListTile(
-              //leading: const Icon(Icons.account_circle),
-              title: const Text('Excluir conta'),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => excluirConta(),
-                  ),
-                );
 
-              },
-            ),
+            ListTile(title: const Text('Excluir conta'), onTap: () {}),
 
             Spacer(),
             Padding(
@@ -87,11 +60,9 @@ class segurancaFamiliar extends StatelessWidget {
             ),
 
             const SizedBox(height: 24),
-
           ],
         ),
       ),
     );
   }
-
 }

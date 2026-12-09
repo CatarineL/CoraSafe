@@ -21,45 +21,48 @@ class Doacoes extends StatelessWidget {
               "Solicitação de Doações",
               style: TextStyle(color: Colors.white, fontSize: 18),
             ),
-            SizedBox(height: 10,),
-            Text("Veja os estabelecimentos parceiros", style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold,)),
-
+            SizedBox(height: 10),
+            Text(
+              "Veja os estabelecimentos parceiros",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ],
         ),
         backgroundColor: Colors.redAccent[400],
         iconTheme: IconThemeData(color: Colors.white),
       ),
 
-      //background local
       backgroundColor: Colors.white,
       body: Container(
         padding: EdgeInsets.all(24),
         child: Column(
           children: [
-            SizedBox(height: 15,),
+            SizedBox(height: 15),
 
-            Text("Sugestões para você                                            ",
-                textAlign: TextAlign.left, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold,)),
+            Text(
+              "Sugestões para você                                            ",
+              textAlign: TextAlign.left,
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
 
-            SizedBox(height: 20,),
+            SizedBox(height: 20),
 
             SizedBox(
-              width: 350, //double.infinity,
+              width: 350,
               height: 60,
               child: ElevatedButton.icon(
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => DoacaoFarmacia(),
-                    ),
+                    MaterialPageRoute(builder: (context) => DoacaoFarmacia()),
                   );
                 },
                 icon: const Icon(Icons.medication_outlined),
-                label: Text(
-                  "Farmácia - Farma Lar",
-                  //style: TextStyle(fontWeight: FontWeight.bold),
-                ),
+                label: Text("Farmácia - Farma Lar"),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
@@ -73,27 +76,20 @@ class Doacoes extends StatelessWidget {
                   ),
                 ),
               ),
-
             ),
             SizedBox(height: 10),
             SizedBox(
-              width: 350, //double.infinity,
+              width: 350,
               height: 60,
               child: ElevatedButton.icon(
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => DoacaoPrefeitura(),
-                    ),
+                    MaterialPageRoute(builder: (context) => DoacaoPrefeitura()),
                   );
-
                 },
                 icon: const Icon(Icons.account_balance),
-                label: Text(
-                  "Prefeitura - Município",
-                  //style: TextStyle(fontWeight: FontWeight.bold),
-                ),
+                label: Text("Prefeitura - Município"),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
@@ -110,22 +106,17 @@ class Doacoes extends StatelessWidget {
             ),
             SizedBox(height: 10),
             SizedBox(
-              width: 350, //double.infinity,
+              width: 350,
               height: 60,
               child: ElevatedButton.icon(
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder: (context) => DoacaoMercado(),
-                    ),
+                    MaterialPageRoute(builder: (context) => DoacaoMercado()),
                   );
                 },
                 icon: const Icon(Icons.shopping_cart),
-                label: Text(
-                  "Mercado - Savegnago",
-                  //style: TextStyle(fontWeight: FontWeight.bold),
-                ),
+                label: Text("Mercado - Savegnago"),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
@@ -142,7 +133,7 @@ class Doacoes extends StatelessWidget {
             ),
             SizedBox(height: 10),
             SizedBox(
-              width: 350, //double.infinity,
+              width: 350,
               height: 60,
               child: ElevatedButton.icon(
                 onPressed: () {
@@ -152,13 +143,9 @@ class Doacoes extends StatelessWidget {
                       builder: (context) => DoacaoHortacomunitaria(),
                     ),
                   );
-
                 },
                 icon: const Icon(Icons.eco),
-                label: Text(
-                  "Horta - Comunitária do município",
-                  //style: TextStyle(fontWeight: FontWeight.bold),
-                ),
+                label: Text("Horta - Comunitária do município"),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
@@ -173,12 +160,8 @@ class Doacoes extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 25,),
-            Divider(
-              indent: 100,
-              endIndent: 100,
-              thickness: 1,
-            ),
+            SizedBox(height: 25),
+            Divider(indent: 100, endIndent: 100, thickness: 1),
 
             SizedBox(
               width: 250,
@@ -187,10 +170,7 @@ class Doacoes extends StatelessWidget {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-
-                      builder: (context) => Pedidosdoacoes(),
-                    ),
+                    MaterialPageRoute(builder: (context) => Pedidosdoacoes()),
                   );
                 },
                 style: ElevatedButton.styleFrom(
@@ -203,8 +183,7 @@ class Doacoes extends StatelessWidget {
                 child: const Text("Acessar pedidos feitos"),
               ),
             ),
-            SizedBox(height: 15,),
-
+            SizedBox(height: 15),
 
             Spacer(),
             Padding(

@@ -9,13 +9,11 @@ class Instituicaocflprovider extends ChangeNotifier {
   final telefoneICFL = TextEditingController();
   final emailICFl = TextEditingController();
 
-  //pegando os valores quando precisar
   String get idicfl => idICFL.text;
   String get nomeicfl => nomeICFL.text;
   String get telefoneicfl => telefoneICFL.text;
   String get emailicfl => emailICFl.text;
 
-  //lendo dados icfl
   Future<String> lendoDados(String idICFL_fk) async {
     final url = Uri.parse('http://192.168.0.2:8000/lendoDadosICFL/$idICFL_fk');
 
@@ -38,7 +36,9 @@ class Instituicaocflprovider extends ChangeNotifier {
   }
 
   Future<String> lendoNome(int idICFL_fk) async {
-    final url = Uri.parse('http://192.168.0.2:8000/lendoDadosNomeICFL/$idICFL_fk');
+    final url = Uri.parse(
+      'http://192.168.0.2:8000/lendoDadosNomeICFL/$idICFL_fk',
+    );
 
     final response = await http.post(
       url,
