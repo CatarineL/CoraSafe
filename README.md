@@ -1,5 +1,4 @@
 # CoraSafe
-
 ## 1. Introdução e Objetivos
 A aplicação possui como público-alvo a população idosa. No
 contexto dessa população, o objetivo do projeto é fazer a
